@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  revision:
+    name: Revisión estática
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck --severity=warning stack/*.sh vm/*.sh
+      - run: node --check stack/app/app.js
+
+  # Despliega el stack de verdad y repite los fallos de la demo. No compara tiempos: la máquina de CI es otra.
+  stack:
+    name: Despliegue y fallos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MEDICIONES: /tmp/mediciones
+    defaults:
+      run:
+        working-directory: stack
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Herramientas de carga y medición
+        run: sudo apt-get update -q && sudo apt-get install -y -q hey wrk sysstat util-linux-extra
+      - name: Desplegar desde cero
+        run: ./stack_up.sh
+      - name: Los once contenedores están sanos
+        run: test "$(docker ps --filter network=ha-net --filter health=healthy -q | wc -l)" -eq 11
+      - name: El kernel tiene los límites de comun.sh
+        run: |
+          ./observa.sh presupuesto
+          source ./comun.sh
+          test "$(cat "$(cg app-1)/cpu.max")" = "200000 100000"
+          test "$(cat "$(cg app-1)/memory.max")" = 402653184
+          test "$(cat "$(cg app-1)/pids.max")" = 128
+      - name: Bomba de procesos contenida
+        run: |
+          ./falla.sh pids | tee /tmp/pids.txt
+          grep -q "can't fork" /tmp/pids.txt
+          grep -q 'la app sigue respondiendo por el LB: {' /tmp/pids.txt
+      - name: Caída de una réplica de la app
+        run: ./falla.sh app -r 1
+      - name: Caída del maestro de Redis
+        run: ./falla.sh redis -r 1
+      - name: Caída del primario de MySQL
+        run: ./falla.sh db -r 1
+      - name: Ningún error de cliente y ningún pedido perdido
+        run: |
+          cat "$MEDICIONES"/falla_*.csv
+          awk -F, 'FNR > 1 { n++; if ($8 != 0 || $15 != 0) mal = 1 } END { exit (mal || n != 3) }' "$MEDICIONES"/falla_*.csv
+          grep -q 'perdidos=0;' "$MEDICIONES/falla_db.csv"
+      - name: Diagnóstico
+        if: failure()
+        run: |
+          docker ps -a
+          for c in $(docker ps -aq --filter network=ha-net); do docker inspect -f '== {{.Name}}' "$c"; docker logs --tail 25 "$c" 2>&1; done
+          sudo journalctl -u ha-vigia-db -n 40 --no-pager
+      - name: Retirar todo
+        if: always()
+        run: ./stack_down.sh --todo
