@@ -1,0 +1,4 @@
+fecha,tipo,rep,modo,nodo_caido,nodo_nuevo,peticiones,errores,afectadas,p99_ms,max_ms,mttr_s,conmutacion_s,fondo_peticiones,fondo_errores,detalle
+2026-11-28T10:40:58-05:00,app,1,stop,app-2,-,593,0,2,9,1001,9.96,-,6752,0,avisos_lb=14
+2026-11-28T10:41:35-05:00,app,2,stop,app-2,-,629,0,0,6,12,0.00,-,6704,0,avisos_lb=16
+2026-11-28T10:42:12-05:00,app,3,stop,app-2,-,628,0,0,5,11,0.00,-,6704,0,avisos_lb=12

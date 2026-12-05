@@ -1,0 +1,57 @@
+
+▶ Módulo III: dónde vive el dato y la page cache de los estáticos
+  El rootfs de cada contenedor es overlay (efímero); MySQL y Redis escriben en volúmenes ext4 de /dev/sda1.
+  La page cache se mide con fincore (páginas de cada archivo en RAM) y con memory.stat 'file' del cgroup de assets.
+$ ./observa.sh disco
+
+== Sistemas de archivos del host ==
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sda1      ext4   19G  7.9G   11G  43% /
+inodos de /: 201042 usados de 2490368 (9%)
+
+== Dónde vive el dato de cada servicio ==
+servicio   ruta en el contenedor    fs        origen                                         tamaño
+lb         / (capa del contenedor)  overlay   escritura efímera                             88K
+assets     /usr/share/nginx/html    bind      /home/ubuntu/proyecto-ha/assets/www            102M
+assets     / (capa del contenedor)  overlay   escritura efímera                             84K
+app-1      / (capa del contenedor)  overlay   escritura efímera                             16K
+app-2      / (capa del contenedor)  overlay   escritura efímera                             16K
+redis-1    /data                    volume    redis-1-datos                                  156M
+redis-1    / (capa del contenedor)  overlay   escritura efímera                             24K
+redis-2    /data                    volume    redis-2-datos                                  166M
+redis-2    / (capa del contenedor)  overlay   escritura efímera                             24K
+sentinel-1 /conf/sentinel.conf      bind      /home/ubuntu/proyecto-ha/conf/sentinel.conf    4.0K
+sentinel-1 /data                    volume    2e78082f9f08f196e8fd498dcb7d0eab1065053d472064 8.0K
+sentinel-1 / (capa del contenedor)  overlay   escritura efímera                             8.0K
+sentinel-2 /conf/sentinel.conf      bind      /home/ubuntu/proyecto-ha/conf/sentinel.conf    4.0K
+sentinel-2 /data                    volume    9506d077dcecc2c902f5ac01e8b673643a94beba137148 8.0K
+sentinel-2 / (capa del contenedor)  overlay   escritura efímera                             8.0K
+sentinel-3 /conf/sentinel.conf      bind      /home/ubuntu/proyecto-ha/conf/sentinel.conf    4.0K
+sentinel-3 /data                    volume    d1a1da710c75539cb7acf559cc97d3a3bd9a361b58a963 8.0K
+sentinel-3 / (capa del contenedor)  overlay   escritura efímera                             8.0K
+mysql-1    /var/lib/mysql           volume    mysql-1-datos                                  724M
+mysql-1    / (capa del contenedor)  overlay   escritura efímera                             56K
+mysql-2    /var/lib/mysql           volume    mysql-2-datos                                  701M
+mysql-2    / (capa del contenedor)  overlay   escritura efímera                             56K
+
+== Desde dentro: / es overlay, los volúmenes son ext4 del disco ==
+  mysql-1  Filesystem     Type     Size  Used Avail Use% Mounted on
+  mysql-1  overlay        overlay   19G  7.9G   11G  43% /
+  mysql-1  /dev/sda1      ext4      19G  7.9G   11G  43% /var/lib/mysql
+  redis-1  /dev/sda1            ext4           18.3G      7.8G     10.5G  43% /data
+  assets   /dev/sda1            ext4           18.3G      7.8G     10.5G  43% /etc/resolv.conf
+
+== docker system df ==
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          16        7         2.999GB   1.945GB (64%)
+Containers      15        11        462.8kB   65.54kB (14%)
+Local Volumes   14        10        1.883GB   0B (0%)
+Build Cache     44        0         360.8MB   8.656MB
+$ sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; ./observa.sh cache
+assets/grande: 400 archivos, 0 páginas en page cache (0.0 MiB)
+memory.stat file del cgroup de assets: 0.0 MiB
+Cached:           367696 kB
+$ N_ARCHIVOS=400 ./load.sh demo-assets '/grande/%d.bin' --wrk -c 16 -d 8 -r 1 | head -3
+
+== demo-assets: wrk GET http://172.30.0.10/grande/%d.bin  c=16  8s x 1 ==
+rep 1/1  req/s=2080.83  media=8.17 ms  p99=31.31 ms  errores=0/16707  | sda: r/s=145.0 w/s=1730.1 r_await=1.66 w_await=2.41 %util=83.5

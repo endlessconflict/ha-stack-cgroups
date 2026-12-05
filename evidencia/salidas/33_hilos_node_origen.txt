@@ -1,0 +1,20 @@
+2026-11-29 07:22:50 EST
+$ docker exec app-1 node -v
+v22.23.5
+$ ps -L -o pid,tid,comm -p <primario de app-1>
+    PID     TID COMMAND
+3237559 3237559 app-primari
+3237559 3237563 DelayedTaskSche
+3237559 3237564 node
+3237559 3237565 node
+3237559 3237566 node
+3237559 3237567 node
+3237559 3237575 node
+# hilos de un node vacio segun --v8-pool-size (total y por nombre)
+pool=1 total=4   1 DelayedTaskSche  3 node 
+pool=2 total=5   1 DelayedTaskSche  4 node 
+pool=4 total=7   1 DelayedTaskSche  6 node 
+pool=8 total=11   1 DelayedTaskSche  10 node 
+# mismo node con y sin el hilo que espera SIGUSR1 (inspector)
+flags=[] total=7
+flags=[--disable-sigusr1] total=6

@@ -1,0 +1,4 @@
+fecha,escenario,rep,herramienta,ruta,metodo,c,dur_s,rps,lat_media_ms,p99_ms,peticiones,errores,disco_r_s,disco_w_s,disco_r_await_ms,disco_w_await_ms,disco_util_pct
+2026-11-28T10:37:06-05:00,escritura-r3,1,hey,/api/pedido,POST,32,20,1238.0,25.80,76.70,24773,0,2.1,2219.3,0.97,1.35,79.7
+2026-11-28T10:37:29-05:00,escritura-r3,2,hey,/api/pedido,POST,32,20,1102.5,29.00,113.30,22068,0,2.2,2153.2,0.85,1.75,81.0
+2026-11-28T10:37:52-05:00,escritura-r3,3,hey,/api/pedido,POST,32,20,1098.0,29.10,103.10,21982,0,2.1,2321.7,0.51,1.88,81.4

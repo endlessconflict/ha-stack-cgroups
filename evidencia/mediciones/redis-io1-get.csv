@@ -1,0 +1,4 @@
+fecha,escenario,rep,herramienta,ruta,metodo,c,dur_s,rps,lat_media_ms,p99_ms,peticiones,errores,disco_r_s,disco_w_s,disco_r_await_ms,disco_w_await_ms,disco_util_pct
+2026-11-28T10:19:03-05:00,redis-io1-get,1,redis-benchmark,GET,-,50,0,74962.52,0.541,1.879,300000,0,0,0,0,0,0
+2026-11-28T10:19:13-05:00,redis-io1-get,2,redis-benchmark,GET,-,50,0,79936.05,0.524,1.791,300000,0,0,0,0,0,0
+2026-11-28T10:19:24-05:00,redis-io1-get,3,redis-benchmark,GET,-,50,0,74925.07,0.537,1.759,300000,0,0,0,0,0,0

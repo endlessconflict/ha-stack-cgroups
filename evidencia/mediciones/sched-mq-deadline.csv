@@ -1,0 +1,4 @@
+fecha,escenario,rep,herramienta,ruta,metodo,c,dur_s,rps,lat_media_ms,p99_ms,peticiones,errores,disco_r_s,disco_w_s,disco_r_await_ms,disco_w_await_ms,disco_util_pct
+2026-11-28T10:48:09-05:00,sched-mq-deadline,1,hey,/api/pedido,POST,32,20,1005.3,31.80,150.00,20124,0,2.4,2532.5,0.76,2.45,82.5
+2026-11-28T10:48:32-05:00,sched-mq-deadline,2,hey,/api/pedido,POST,32,20,779.8,40.90,168.90,15631,0,2.1,2110.5,0.70,3.26,86.4
+2026-11-28T10:48:55-05:00,sched-mq-deadline,3,hey,/api/pedido,POST,32,20,1068.6,29.90,117.30,21389,0,2.7,2808.2,0.41,1.80,81.3

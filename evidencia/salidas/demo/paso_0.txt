@@ -1,0 +1,61 @@
+
+▶ Preparar (antes de la clase): stack arriba con 2 réplicas, caché caliente
+  stack_up.sh es idempotente: lo que ya corre se conserva y lo que falta se crea.
+  Después se recorren 20 páginas del catálogo para que Redis las tenga en caché.
+$ ./stack_up.sh --replicas 2
+
+== Imágenes ==
+ha-app:1  247MB
+mysql:8.4  1.1GB
+redis:7.4-alpine  58.5MB
+nginx:1.27-alpine  74.5MB
+
+== Estáticos (nginx) ==
+assets: worker_processes=1 memory.max=256m
+
+== Redis: maestro y réplica ==
+
+== Sentinel x3 (quórum 2) ==
+maestro: redis-2 (172.30.0.32)
+role:master
+connected_slaves:1
+slave0:ip=172.30.0.31,port=6379,state=online,offset=257289315,lag=0
+ip	172.30.0.32
+num-slaves	1
+num-other-sentinels	2
+quorum	2
+
+== MySQL: nodos ==
+
+== Vigía de conmutación (systemd) ==
+primario: mysql-2   réplica: mysql-1
+réplica de 172.30.0.52: conexión ON
+Rpl_semi_sync_source_clients 1
+Rpl_semi_sync_source_status ON
+active
+
+== App x2 (Node cluster) ==
+
+== LB (nginx) ==
+2026/11/28 15:53:08 [notice] 9153#9153: signal process started
+LB recargado con 2 réplicas (nginx -s reload: workers nuevos, los viejos terminan lo que tienen)
+
+== Estado ==
+app-1       Up 38 minutes (healthy)
+app-2       Up 11 minutes (healthy)
+assets      Up 24 minutes (healthy)
+lb          Up 51 minutes (healthy)
+mysql-1     Up 6 minutes (healthy)
+mysql-2     Up 7 minutes (healthy)
+redis-1     Up 9 minutes (healthy)
+redis-2     Up 9 minutes (healthy)
+sentinel-1  Up 29 minutes (healthy)
+sentinel-2  Up 29 minutes (healthy)
+sentinel-3  Up 29 minutes (healthy)
+{"pid":16,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":420027,"misses":566,"uptime_s":2296,"instancia":"app-1"}
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":425978,"misses":597,"uptime_s":2296,"instancia":"app-1"}
+{"pid":16,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":13869,"misses":17,"uptime_s":669,"instancia":"app-2"}
+{"pid":16,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":420027,"misses":566,"uptime_s":2296,"instancia":"app-1"}
+listo: http://so-lab.mshome.net:8080/
+$ for p in $(seq 0 19); do curl -s -o /dev/null http://172.30.0.10/api/catalogo?pagina=$p; done; echo caché caliente
+caché caliente

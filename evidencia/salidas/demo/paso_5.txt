@@ -1,0 +1,43 @@
+
+▶ Crecimiento horizontal: de 1 a 3 réplicas con carga
+  Misma carga (hey, 64 conexiones, 10 s) con 1 y con 3 réplicas. load.sh mide req/s, p99 y lee cpu.stat de cada app:
+  thr% = tiempo que el kernel frenó al cgroup por agotar su cuota; psi_cpu% = tiempo con tareas esperando CPU.
+$ ./stack_up.sh --replicas 1 | tail -2
+2026/11/28 15:53:39 [notice] 9265#9265: signal process started
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":425981,"misses":597,"uptime_s":2330,"instancia":"app-1"}
+listo: http://so-lab.mshome.net:8080/
+$ ./load.sh demo-r1 /api/catalogo -c 64 -d 10 -r 1
+
+== demo-r1: hey GET http://172.30.0.10/api/catalogo  c=64  10s x 1 ==
+rep 1/1  req/s=3245.3  media=19.70 ms  p99=45.30 ms  errores=0/32538  | sda: r/s=9.8 w/s=2038.2 r_await=1.73 w_await=1.75 %util=86.4
+  cgroup       cpu%   thr%  nr_thr  mem_max  pids psi_cpu%  psi_io% io_r_MB io_w_MB
+  app-1       147.5    0.0       0    134MB    28     21.0      0.0     0.0     0.0
+  assets        1.0    0.0       0    103MB     2      0.7      0.0     0.0     0.0
+  lb           24.0    0.0       0     11MB     3      9.5      0.0     0.0     0.0
+  mysql-1     105.7    0.0       0    405MB    48     10.4     15.2     1.4   200.4
+  mysql-2       9.7    0.0       0    449MB    70      2.1      0.0     0.0     0.0
+  redis-1       1.9    0.0       0    100MB     7      1.0      0.1     0.0     0.4
+  redis-2      11.2    0.0       0    110MB     7      3.7      0.0     0.0     0.4
+promedio 1 rep: req/s=3245.3 ± 0.0  media=19.70 ms  p99=45.30 ± 0.00 ms  errores=0
+$ ./stack_up.sh --replicas 3 | tail -2
+2026/11/28 15:53:57 [notice] 9324#9324: signal process started
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":0,"misses":0,"uptime_s":2,"instancia":"app-3"}
+listo: http://so-lab.mshome.net:8080/
+$ ./load.sh demo-r3 /api/catalogo -c 64 -d 10 -r 1
+
+== demo-r3: hey GET http://172.30.0.10/api/catalogo  c=64  10s x 1 ==
+rep 1/1  req/s=2836.9  media=22.50 ms  p99=104.40 ms  errores=0/28412  | sda: r/s=3.3 w/s=1782.4 r_await=0.57 w_await=1.69 %util=85.8
+  cgroup       cpu%   thr%  nr_thr  mem_max  pids psi_cpu%  psi_io% io_r_MB io_w_MB
+  app-1        49.5    0.0       0    129MB    22     37.5      0.0     0.0     0.0
+  app-2        69.5    0.0       0    101MB    22     39.8      0.0     0.1     0.0
+  app-3        68.9    0.0       0     95MB    28     39.5      0.0     0.0     0.0
+  assets        1.1    0.0       0    103MB     2      1.3      0.0     0.0     0.0
+  lb           21.9    0.0       0     13MB     8     18.8      0.0     0.0     0.0
+  mysql-1      91.7    0.0       0    419MB    44     16.8     17.6     1.2   182.9
+  mysql-2       8.8    0.0       0    450MB    70      3.8      0.0     0.0     0.0
+  redis-1       1.5    0.0       0     99MB     7      1.4      0.0     0.0     0.0
+  redis-2      11.5    0.0       0    110MB     7     10.9      0.0     0.0     0.0
+promedio 1 rep: req/s=2836.9 ± 0.0  media=22.50 ms  p99=104.40 ± 0.00 ms  errores=0
+$ ./stack_up.sh --replicas 2 | tail -1
+2026/11/28 15:54:10 [notice] 9374#9374: signal process started
+listo: http://so-lab.mshome.net:8080/

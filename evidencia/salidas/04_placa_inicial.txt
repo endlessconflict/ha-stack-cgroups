@@ -1,0 +1,46 @@
+[ha-lab] 10:02:27
+ubuntu@so-lab:~/proyecto-ha$ ./observa.sh placa; echo; ./observa.sh hilos lb
+servicio    pid_host  proc  hilos  pids  hilos por nombre (ps -L)
+lb            639033     3      3     3  nginx(3)
+assets        626095     2      2     2  nginx(2)
+app-1         637594     4     22    22  node(15) DelayedTaskSche(3) app-worker(2) docker-init(1) app-primari(1)
+app-2         638151     4     22    22  node(15) DelayedTaskSche(3) app-worker(2) docker-init(1) app-primari(1)
+redis-1       626376     1      7     7  jemalloc_bg_thd(2) redis-server(1) io_thd_1(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+redis-2       626643     1      8     8  jemalloc_bg_thd(3) redis-server(1) io_thd_1(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+sentinel-1    626964     1      6     6  jemalloc_bg_thd(2) redis-server(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+sentinel-2    627179     1      6     6  jemalloc_bg_thd(2) redis-server(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+sentinel-3    627311     1      6     6  jemalloc_bg_thd(2) redis-server(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+mysql-1       628076     1     37    37  connection(6) ss_ack(1) sig_handler(1) mysqld(1) ib_srv_purge(1) ib_srv_mon(1) ib_srv_lock_to(1) ib_srv_err_mo
+mysql-2       628247     1     43    43  connection(6) rpl_rca_wkr-0(4) ss_ack(1) sig_handler(1) rpl_rca_sql-0(1) rpl_rca_io-0(1) mysqld(1) ib_srv_purg
+
+PID principal en el host: 639033   /proc/639033/task: 1 hilos   Threads: 1
+    PID     TID    PPID COMMAND         PSR STAT %CPU   RSS
+ 639033  639033  639007 nginx             3 Ss    0.0  5388
+ 639135  639135  639033 nginx             1 S     0.0  4208
+ 639136  639136  639033 nginx             1 S     0.0  4208
+[ha-lab] 10:02:31
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

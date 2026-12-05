@@ -1,0 +1,45 @@
+[ha-lab] 10:02:35
+ubuntu@so-lab:~/proyecto-ha$ ./observa.sh hilos app-1 | head -26; for i in $(seq 8); do curl -s -o /dev/null "localhost:8080/api/hash?n=2000"; done; echo "tras 8 peticiones a /api/hash (pbkdf2 en el threadpool):"; ./observa.sh placa | grep -E "servicio|app-"
+PID principal en el host: 637594   /proc/637594/task: 1 hilos   Threads: 1
+    PID     TID    PPID COMMAND         PSR STAT %CPU   RSS
+ 637594  637594  637570 docker-init       0 Ss    0.0   732
+ 638010  638010  637594 app-primari       3 Sl    0.1 53268
+ 638010  638012  637594 DelayedTaskSche   3 Sl    0.0 53268
+ 638010  638013  637594 node              2 Sl    0.0 53268
+ 638010  638014  637594 node              0 Sl    0.0 53268
+ 638010  638015  637594 node              2 Sl    0.0 53268
+ 638010  638016  637594 node              1 Sl    0.0 53268
+ 638010  638024  637594 node              3 Sl    0.0 53268
+ 638063  638063  638010 app-worker        2 Sl    0.6 71704
+ 638063  638065  638010 DelayedTaskSche   3 Sl    0.0 71704
+ 638063  638066  638010 node              0 Sl    0.0 71704
+ 638063  638067  638010 node              1 Sl    0.0 71704
+ 638063  638068  638010 node              2 Sl    0.0 71704
+ 638063  638069  638010 node              2 Sl    0.0 71704
+ 638063  638075  638010 node              3 Sl    0.0 71704
+ 638064  638064  638010 app-worker        2 Sl    0.6 71724
+ 638064  638070  638010 DelayedTaskSche   3 Sl    0.0 71724
+ 638064  638071  638010 node              1 Sl    0.0 71724
+ 638064  638072  638010 node              0 Sl    0.0 71724
+ 638064  638073  638010 node              1 Sl    0.0 71724
+ 638064  638074  638010 node              1 Sl    0.0 71724
+ 638064  638076  638010 node              1 Sl    0.0 71724
+tras 8 peticiones a /api/hash (pbkdf2 en el threadpool):
+servicio    pid_host  proc  hilos  pids  hilos por nombre (ps -L)
+app-1         637594     4     26    26  node(15) libuv-worker(4) DelayedTaskSche(3) app-worker(2) docker-init(1) app-primari(1)
+app-2         638151     4     26    26  node(15) libuv-worker(4) DelayedTaskSche(3) app-worker(2) docker-init(1) app-primari(1)
+[ha-lab] 10:02:39
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+

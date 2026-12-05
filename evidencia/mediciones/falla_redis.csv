@@ -1,0 +1,4 @@
+fecha,tipo,rep,modo,nodo_caido,nodo_nuevo,peticiones,errores,afectadas,p99_ms,max_ms,mttr_s,conmutacion_s,fondo_peticiones,fondo_errores,detalle
+2026-11-28T10:42:56-05:00,redis,1,stop,redis-2,redis-1,593,0,1,19,3843,3.94,3.94,6526,0,contador_antes=149;contador_despues=150
+2026-11-28T10:43:36-05:00,redis,2,stop,redis-1,redis-2,589,0,1,6,4066,4.21,4.21,6474,0,contador_antes=742;contador_despues=743
+2026-11-28T10:44:15-05:00,redis,3,stop,redis-2,redis-1,590,0,1,10,4271,4.40,4.40,6490,0,contador_antes=1331;contador_despues=1332

@@ -1,0 +1,44 @@
+[ha-lab] 10:16:04
+ubuntu@so-lab:~/proyecto-ha$ ASSETS_MEM=32m ./stack_up.sh --rehacer assets 2>&1 | grep -E 'assets:'; sync; echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null; ./observa.sh cache | head -2; N_ARCHIVOS=400 PATRON=/grande/%d.bin wrk -t2 -c32 -d10s -s carga/aleatorio.lua http://127.0.0.1:8080 >/dev/null; N_ARCHIVOS=400 ./load.sh assets-32m '/grande/%d.bin' --wrk -c 32 -d 20 -r 3 2>&1 | grep -E 'rep |promedio|assets|lb |==' ; ./observa.sh cache
+assets: worker_processes=1 memory.max=32m
+assets/grande: 400 archivos, 0 páginas en page cache (0.0 MiB)
+memory.stat file del cgroup de assets: 1.2 MiB
+== assets-32m: wrk GET http://172.30.0.10/grande/%d.bin  c=32  20s x 3 ==
+rep 1/3  req/s=1157.28  media=28.26 ms  p99=39.81 ms  errores=0/23169  | sda: r/s=1658.1 w/s=31.8 r_await=0.40 w_await=0.01 %util=66.0
+  assets       30.6    0.0       0     32MB     8      3.3     19.1  4099.6     0.0
+  lb           85.5    0.0       0      8MB     3      3.2      0.0     0.6     0.0
+rep 2/3  req/s=1134.71  media=28.78 ms  p99=38.53 ms  errores=0/22716  | sda: r/s=1646.5 w/s=0.1 r_await=0.40 w_await=0.20 %util=65.3
+  assets       30.3    0.0       0     32MB     8      3.7     19.1  4072.5     0.0
+  lb           83.0    0.0       0     11MB     9      3.5      0.0     0.0     0.0
+rep 3/3  req/s=1114.80  media=29.29 ms  p99=57.35 ms  errores=0/22324  | sda: r/s=1609.2 w/s=31.8 r_await=0.41 w_await=0.19 %util=66.3
+  assets       30.0    0.0       0     32MB     3      3.7     19.6  3990.5     0.0
+  lb           84.1    0.0       0      8MB     3      2.9      0.0     0.0     0.0
+promedio 3 rep: req/s=1135.6 ± 21.3  media=28.78 ms  p99=45.23 ± 10.52 ms  errores=0
+assets/grande: 400 archivos, 7480 páginas en page cache (29.2 MiB)
+memory.stat file del cgroup de assets: 29.2 MiB
+Cached:           373548 kB
+[ha-lab] 10:17:28
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

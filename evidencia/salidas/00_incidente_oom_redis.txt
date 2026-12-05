@@ -1,0 +1,17 @@
+Sat Nov 28 09:37:02 EST 2026
+--- dmesg (OOM de Redis durante el llenado con redis-benchmark)
+[Sat Nov 28 09:36:27 2026] redis-server invoked oom-killer: gfp_mask=0x101cca(GFP_HIGHUSER_MOVABLE|__GFP_WRITE), order=0, oom_score_adj=100
+[Sat Nov 28 09:36:27 2026] memory: usage 196608kB, limit 196608kB, failcnt 1920
+[Sat Nov 28 09:36:27 2026] Memory cgroup out of memory: Killed process 277137 (redis-server) total-vm:182756kB, anon-rss:133624kB, file-rss:6144kB, shmem-rss:0kB, UID:999 pgtables:372kB oom_score_adj:100
+[Sat Nov 28 09:36:27 2026] redis-server invoked oom-killer: gfp_mask=0x8cc0(GFP_KERNEL|__GFP_NOFAIL), order=0, oom_score_adj=100
+[Sat Nov 28 09:36:27 2026] memory: usage 196608kB, limit 196608kB, failcnt 2125
+[Sat Nov 28 09:36:27 2026] Memory cgroup out of memory: Killed process 218397 (redis-server) total-vm:202212kB, anon-rss:142880kB, file-rss:6144kB, shmem-rss:0kB, UID:999 pgtables:396kB oom_score_adj:100
+--- logs de redis-1 tras el reinicio
+1:M 28 Nov 2026 14:36:23.589 * Background AOF rewrite finished successfully
+1:C 28 Nov 2026 14:36:27.926 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+1:M 28 Nov 2026 14:36:28.802 * Ready to accept connections tcp
+17:C 28 Nov 2026 14:36:29.565 * Fork CoW for AOF rewrite: current 1 MB, peak 1 MB, average 1 MB
+1:M 28 Nov 2026 14:36:29.617 * Background AOF rewrite terminated with success
+1:M 28 Nov 2026 14:36:29.633 * Background AOF rewrite finished successfully
+1:M 28 Nov 2026 14:36:29.634 * Full resync requested by replica 172.30.0.32:6379
+19:C 28 Nov 2026 14:36:30.269 * Fork CoW for RDB: current 1 MB, peak 1 MB, average 1 MB

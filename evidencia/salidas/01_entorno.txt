@@ -1,0 +1,44 @@
+[ha-lab] 09:56:00
+ubuntu@so-lab:~/proyecto-ha$ uname -r; lsb_release -ds; echo "vCPU: $(nproc)"; free -h | head -2; df -hT / | tail -1; docker version --format "Docker {{.Server.Version}}"; docker info --format "cgroup v{{.CgroupVersion}} · driver {{.CgroupDriver}} · almacenamiento {{.Driver}}"; echo "controladores: $(cat /sys/fs/cgroup/cgroup.controllers)"; echo "planificador sda: $(cat /sys/block/sda/queue/scheduler)"; hey 2>&1 | sed -n 1p; wrk -v 2>&1 | head -1; ls
+6.8.0-149-generic
+No LSB modules are available.
+Ubuntu 24.04.5 LTS
+vCPU: 4
+               total        used        free      shared  buff/cache   available
+Mem:           2.8Gi       1.6Gi       314Mi       5.3Mi       1.1Gi       1.2Gi
+/dev/sda1      ext4   19G  7.9G   11G  43% /
+Docker 29.1.3
+cgroup v2 · driver systemd · almacenamiento overlayfs
+controladores: cpuset cpu io memory hugetlb pids rdma misc
+planificador sda: [none] mq-deadline 
+Usage: hey [options...] <url>
+wrk debian/4.1.0-4build2 [epoll] Copyright (C) 2012 Will Glozer
+README.md  assets       carga     conf      db_vigia.sh  falla.sh  mediciones  ps1.sh      sondeo.sh      stack_up.sh
+app        cache_up.sh  comun.sh  db_up.sh  demo.sh      load.sh   observa.sh  resumen.sh  stack_down.sh
+[ha-lab] 09:56:02
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

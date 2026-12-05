@@ -1,0 +1,44 @@
+[ha-lab] 10:02:11
+ubuntu@so-lab:~/proyecto-ha$ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}" | sort -k1,1; docker network inspect ha-net -f "{{range .Containers}}{{.Name}}={{.IPv4Address}} {{end}}" | tr " " "\n" | sort | paste -sd " " | fold -w 150; for i in 1 2 3 4; do curl -s -D - localhost:8080/api/estado -o /tmp/e.json | grep -i x-upstream | tr -d "\r"; cat /tmp/e.json; echo; done
+NAMES        IMAGE               STATUS                        PORTS
+app-1        ha-app:1            Up 11 seconds (healthy)       3000/tcp
+app-2        ha-app:1            Up 10 seconds (healthy)       3000/tcp
+assets       nginx:1.27-alpine   Up About a minute (healthy)   80/tcp
+lb           nginx:1.27-alpine   Up 7 seconds (healthy)        0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+mysql-1      mysql:8.4           Up About a minute (healthy)   3306/tcp, 33060/tcp
+mysql-2      mysql:8.4           Up About a minute (healthy)   3306/tcp, 33060/tcp
+redis-1      redis:7.4-alpine    Up About a minute (healthy)   6379/tcp
+redis-2      redis:7.4-alpine    Up About a minute (healthy)   6379/tcp
+sentinel-1   redis:7.4-alpine    Up About a minute (healthy)   6379/tcp
+sentinel-2   redis:7.4-alpine    Up About a minute (healthy)   6379/tcp
+sentinel-3   redis:7.4-alpine    Up About a minute (healthy)   6379/tcp
+ app-1=172.30.0.21/24 app-2=172.30.0.22/24 assets=172.30.0.11/24 lb=172.30.0.10/24 mysql-1=172.30.0.51/24 mysql-2=172.30.0.52/24 redis-1=172.30.0.31/2
+4 redis-2=172.30.0.32/24 sentinel-1=172.30.0.41/24 sentinel-2=172.30.0.42/24 sentinel-3=172.30.0.43/24
+X-Upstream: 172.30.0.22:3000
+{"pid":16,"workers":2,"threadpool":4,"db_primario":"172.30.0.51","redis":"172.30.0.31:6379","hits":0,"misses":0,"uptime_s":10,"instancia":"app-2"}
+X-Upstream: 172.30.0.21:3000
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.51","redis":"172.30.0.31:6379","hits":0,"misses":0,"uptime_s":10,"instancia":"app-1"}
+X-Upstream: 172.30.0.22:3000
+{"pid":16,"workers":2,"threadpool":4,"db_primario":"172.30.0.51","redis":"172.30.0.31:6379","hits":0,"misses":0,"uptime_s":10,"instancia":"app-2"}
+X-Upstream: 172.30.0.21:3000
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.51","redis":"172.30.0.31:6379","hits":0,"misses":0,"uptime_s":10,"instancia":"app-1"}
+[ha-lab] 10:02:13
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

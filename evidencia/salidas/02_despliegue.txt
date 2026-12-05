@@ -1,0 +1,47 @@
+[ha-lab] 10:00:39
+ubuntu@so-lab:~/proyecto-ha$ rm -rf mediciones; ./stack_down.sh --todo; time ./stack_up.sh 2>&1 | tail -30
+contenedores eliminados: 8
+mysql-1-datos
+mysql-2-datos
+redis-1-datos
+redis-2-datos
+ha-net
+Untagged: ha-app:1
+Deleted: sha256:d2ce65683329d35f8a0c41cd93c7250536adbfb1a180125c5093d4f125c0bbd0
+volúmenes, red, imagen, secretos y assets eliminados
+cargando esquema y 200 000 productos en mysql-1...
+
+== Vigía de conmutación (systemd) ==
+primario: mysql-1   réplica: mysql-2
+réplica de 172.30.0.51: conexión ON
+Rpl_semi_sync_source_clients 1
+Rpl_semi_sync_source_status ON
+active
+
+== App x2 (Node cluster) ==
+
+== LB (nginx) ==
+
+== Estado ==
+app-1       Up 6 seconds (healthy)
+app-2       Up 4 seconds (healthy)
+assets      Up About a minute (healthy)
+lb          Up 2 seconds (healthy)
+mysql-1     Up About a minute (healthy)
+mysql-2     Up About a minute (healthy)
+redis-1     Up About a minute (healthy)
+redis-2     Up About a minute (healthy)
+sentinel-1  Up About a minute (healthy)
+sentinel-2  Up About a minute (healthy)
+sentinel-3  Up About a minute (healthy)
+{"pid":16,"workers":2,"threadpool":4,"db_primario":"172.30.0.51","redis":"172.30.0.31:6379","hits":0,"misses":0,"uptime_s":5,"instancia":"app-1"}
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.51","redis":"172.30.0.31:6379","hits":0,"misses":0,"uptime_s":5,"instancia":"app-1"}
+{"pid":16,"workers":2,"threadpool":4,"db_primario":"172.30.0.51","redis":"172.30.0.31:6379","hits":0,"misses":0,"uptime_s":5,"instancia":"app-2"}
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.51","redis":"172.30.0.31:6379","hits":0,"misses":0,"uptime_s":5,"instancia":"app-1"}
+listo: http://so-lab.mshome.net:8080/
+
+real    1m24.665s
+user    0m1.094s
+sys     0m2.548s
+[ha-lab] 10:02:08
+ubuntu@so-lab:~/proyecto-ha$ 

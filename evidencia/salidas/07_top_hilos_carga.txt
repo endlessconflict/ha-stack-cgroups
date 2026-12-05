@@ -1,0 +1,45 @@
+[ha-lab] 10:06:06
+ubuntu@so-lab:~/proyecto-ha$ hey -z 14s -c 64 http://127.0.0.1:8080/api/catalogo >/dev/null & sleep 8; top -H -b -n 2 -d 2 -w 150 -o %CPU | awk "/^top -/ {n++} n==2" | sed -n "1,5p;7,38p"; wait
+[1] 713288
+top - 10:06:18 up  1:22,  3 users,  load average: 3.98, 3.48, 5.95
+Threads: 568 total,  17 running, 551 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 55.8 us, 36.3 sy,  0.0 ni,  1.6 id,  0.0 wa,  0.0 hi,  6.2 si,  0.0 st 
+MiB Mem :   2906.6 total,     75.5 free,   1832.6 used,   1199.6 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1074.0 avail Mem 
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 638063 ubuntu    20   0  737408 104216  55060 R  49.5   3.5   0:05.11 app-worker
+ 638228 ubuntu    20   0  739836 107012  55204 R  49.5   3.6   0:05.29 app-worker
+ 638064 ubuntu    20   0  767764 103584  55216 R  48.0   3.5   0:05.25 app-worker
+ 638224 ubuntu    20   0  769748 104424  55124 S  47.5   3.5   0:05.15 app-worker
+ 639135 message+  20   0   11700   4608   1148 R  14.9   0.2   0:01.38 nginx
+ 626376 dnsmasq   20   0   50008  15064   6312 R  13.9   0.5   0:02.68 redis-server
+ 639136 message+  20   0   11660   4560   1148 R  12.9   0.2   0:01.25 nginx
+ 713298 ubuntu    20   0 1965948  71844   7460 S   7.4   2.4   0:00.64 hey
+ 713293 ubuntu    20   0 1965948  71844   7460 S   6.4   2.4   0:00.61 hey
+ 713297 ubuntu    20   0 1965948  71844   7460 S   6.4   2.4   0:00.47 hey
+ 713290 ubuntu    20   0 1965948  71844   7460 S   5.9   2.4   0:00.58 hey
+ 713296 ubuntu    20   0 1965948  71844   7460 S   5.4   2.4   0:00.55 hey
+ 713313 ubuntu    20   0 1965948  71844   7460 S   5.0   2.4   0:00.47 hey
+ 713306 root      20   0 2040360   6136   3728 S   4.5   0.2   0:00.35 docker-proxy
+ 713292 ubuntu    20   0 1965948  71844   7460 R   4.5   2.4   0:00.47 hey
+ 639082 root      20   0 2040360   6136   3728 R   4.0   0.2   0:00.41 docker-proxy
+ 713734 root      20   0 2040360   6136   3728 R   4.0   0.2   0:00.30 docker-proxy
+ 639087 root      20   0 2040360   6136   3728 S   3.5   0.2   0:00.36 docker-proxy
+ 713308 root      20   0 2040360   6136   3728 S   3.0   0.2   0:00.31 docker-proxy
+ 713309 root      20   0 2040360   6136   3728 R   3.0   0.2   0:00.28 docker-proxy
+ 639085 root      20   0 2040360   6136   3728 R   2.5   0.2   0:00.26 docker-proxy
+ 714113 root      20   0 2040360   6136   3728 S   2.5   0.2   0:00.15 docker-proxy
+ 626685 dnsmasq   20   0   50148  11940   6332 S   2.0   0.4   0:09.68 io_thd_1
+ 638247 ubuntu    20   0  739836 107012  55204 R   1.5   3.6   0:00.21 node
+    986 root      20   0 2536940  65068  36836 S   1.0   2.2   0:12.35 containerd
+    997 root      20   0 2536940  65068  36836 S   1.0   2.2   0:12.73 containerd
+   1094 root      20   0 2536940  65068  36836 S   1.0   2.2   0:15.57 containerd
+   1163 root      20   0 3085028 139736  64084 S   1.0   4.7   0:27.19 dockerd
+   1255 root      20   0 3085028 139736  64084 S   1.0   4.7   0:07.28 dockerd
+ 638068 ubuntu    20   0  737408 104300  55060 S   1.0   3.5   0:00.20 node
+ 638071 ubuntu    20   0  767892 103584  55216 S   1.0   3.5   0:00.20 node
+[1]+  Done                    hey -z 14s -c 64 http://127.0.0.1:8080/api/catalogo > /dev/null
+[ha-lab] 10:06:22
+ubuntu@so-lab:~/proyecto-ha$ 
+
+

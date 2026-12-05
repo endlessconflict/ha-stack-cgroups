@@ -1,0 +1,46 @@
+[ha-lab] 10:03:35
+ubuntu@so-lab:~/proyecto-ha$ ./observa.sh mem
+               total        used        free      shared  buff/cache   available
+Mem:           2.8Gi       1.5Gi       270Mi       5.2Mi       1.2Gi       1.3Gi
+Swap:             0B          0B          0B
+  MemTotal:            2907 MiB
+  MemFree:              270 MiB
+  MemAvailable:        1325 MiB
+  Buffers:               68 MiB
+  Cached:              1047 MiB
+  Active(file):         251 MiB
+  Inactive(file):       850 MiB
+  Dirty:                  3 MiB
+  Writeback:              0 MiB
+  AnonPages:           1187 MiB
+  Shmem:                  5 MiB
+
+== Memoria por cgroup: anónima (heap, buffer pool) vs archivo (page cache) ==
+  lb          anon=    5M  file=    1M  shmem=  0M
+  assets      anon=    3M  file=    0M  shmem=  0M
+  app-1       anon=   44M  file=    0M  shmem=  0M
+  app-2       anon=   44M  file=    0M  shmem=  0M
+  redis-1     anon=    3M  file=    0M  shmem=  0M
+  redis-2     anon=    3M  file=    1M  shmem=  0M
+  sentinel-1  anon=    3M  file=    0M  shmem=  0M
+  sentinel-2  anon=    3M  file=    0M  shmem=  0M
+  sentinel-3  anon=    3M  file=    0M  shmem=  0M
+  mysql-1     anon=  389M  file=  115M  shmem=  0M
+  mysql-2     anon=  458M  file=  121M  shmem=  0M
+[ha-lab] 10:03:38
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

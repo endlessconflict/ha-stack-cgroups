@@ -1,0 +1,38 @@
+
+▶ Módulo I: procesos e hilos de cada servicio (fijos y variables)
+  observa.sh placa lee /sys/fs/cgroup/.../cgroup.procs (procesos) y cgroup.threads (hilos) de cada contenedor,
+  y agrupa por nombre de hilo lo que muestra ps -L (el nombre sale de /proc/<pid>/task/<tid>/comm).
+$ ./observa.sh placa
+servicio    pid_host  proc  hilos  pids  hilos por nombre (ps -L)
+lb            639033     3      3     3  nginx(3)
+assets       1101690     2      2     2  nginx(2)
+app-1         862828     4     22    22  node(15) DelayedTaskSche(3) app-worker(2) docker-init(1) app-primari(1)
+app-2        1356381     4     22    22  node(15) DelayedTaskSche(3) app-worker(2) docker-init(1) app-primari(1)
+redis-1      1391139     1      7     7  jemalloc_bg_thd(3) redis-server(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+redis-2      1408826     1      7     7  jemalloc_bg_thd(3) redis-server(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+sentinel-1   1021013     1      6     6  jemalloc_bg_thd(2) redis-server(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+sentinel-2   1021169     1      6     6  jemalloc_bg_thd(2) redis-server(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+sentinel-3   1021270     1      6     6  jemalloc_bg_thd(2) redis-server(1) bio_lazy_free(1) bio_close_file(1) bio_aof(1)
+mysql-1      1465405     1     43    43  connection(6) rpl_rca_wkr-0(4) ss_ack(1) sig_handler(1) rpl_rca_sql-0(1) rpl_rca_io-0(1) mysqld(1) ib_srv_purg
+mysql-2      1447119     1     66    66  connection(35) ss_ack(1) sig_handler(1) mysqld(1) ib_srv_purge(1) ib_srv_mon(1) ib_srv_lock_to(1) ib_srv_err_m
+
+▶ nginx: un master y un worker por CPU del presupuesto (worker_processes); no crea hilos por conexión.
+$ ./observa.sh hilos lb
+PID principal en el host: 639033   /proc/639033/task: 1 hilos   Threads: 1
+    PID     TID    PPID COMMAND         PSR STAT %CPU   RSS
+ 639033  639033  639007 nginx             1 Ss    0.0  5448
+1587930 1587930  639033 nginx             1 S     0.0  4268
+1587931 1587931  639033 nginx             1 S     0.0  4268
+
+▶ MySQL: hilos fijos de InnoDB y un hilo 'connection' por cada conexión. Ahora se mete carga 15 s y se vuelve a contar.
+$ ps -L -o comm= -p $(pid_de mysql-1) | sort | uniq -c | sort -rn | head -8
+      6 connection
+      4 rpl_rca_wkr-0
+      1 ss_ack
+      1 sig_handler
+      1 rpl_rca_sql-0
+      1 rpl_rca_io-0
+      1 mysqld
+      1 ib_srv_purge
+$ hey -z 15s -c 64 http://172.30.0.10/api/pedido -m POST -T application/json -d '{"cantidad":1}' >/dev/null & sleep 10; ps -L -o comm= -p $(pid_de mysql-1) | grep -c connection; wait
+6

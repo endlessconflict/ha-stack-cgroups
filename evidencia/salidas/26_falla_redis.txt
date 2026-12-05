@@ -1,0 +1,43 @@
+[ha-lab] 10:42:18
+ubuntu@so-lab:~/proyecto-ha$ ./falla.sh redis -r 3
+
+== falla redis (stop del maestro redis-2), repetición 1/3 ==
+ connected_slaves:1
+10:42:28.887 docker stop redis-2 (inyección)
+10:42:32.722 Sentinel anuncia nuevo maestro: redis-1 (+3835 ms)
+10:42:45.371 redis-2 volvió como réplica de redis-1
+1:X 28 Nov 2026 15:42:31.798 # +sdown master mymaster 172.30.0.32 6379
+1:X 28 Nov 2026 15:42:31.869 # +odown master mymaster 172.30.0.32 6379 #quorum 3/2
+1:X 28 Nov 2026 15:42:31.948 # +elected-leader master mymaster 172.30.0.32 6379
+1:X 28 Nov 2026 15:42:32.531 # +promoted-slave slave 172.30.0.31:6379 172.30.0.31 6379 @ mymaster 172.30.0.32 6379
+1:X 28 Nov 2026 15:42:32.574 # +failover-end master mymaster 172.30.0.32 6379
+1:X 28 Nov 2026 15:42:32.574 # +switch-master mymaster 172.30.0.32 6379 172.30.0.31 6379
+1:X 28 Nov 2026 15:42:34.598 # +sdown slave 172.30.0.32:6379 172.30.0.32 6379 @ mymaster 172.30.0.31 6379
+contador_antes=149 contador_despues=150
+rep 1: peticiones=593 ok=593 errores=0 p99=19 ms max=3843 ms afectadas=1 MTTR=3.94 s conmutacion=3.94 s nodo_antes=172.30.0.32:6379 | fondo hey: 6526 peticiones, 0 errores
+
+== falla redis (stop del maestro redis-1), repetición 2/3 ==
+ connected_slaves:1
+10:43:08.171 docker stop redis-1 (inyección)
+10:43:12.338 Sentinel anuncia nuevo maestro: redis-2 (+4168 ms)
+10:43:34.798 redis-1 volvió como réplica de redis-2
+1:X 28 Nov 2026 15:43:10.916 # +sdown master mymaster 172.30.0.31 6379
+1:X 28 Nov 2026 15:43:12.000 # +odown master mymaster 172.30.0.31 6379 #quorum 3/2
+1:X 28 Nov 2026 15:43:12.125 # +switch-master mymaster 172.30.0.31 6379 172.30.0.32 6379
+1:X 28 Nov 2026 15:43:14.156 # +sdown slave 172.30.0.31:6379 172.30.0.31 6379 @ mymaster 172.30.0.32 6379
+contador_antes=742 contador_despues=743
+rep 2: peticiones=589 ok=589 errores=0 p99=6 ms max=4066 ms afectadas=1 MTTR=4.21 s conmutacion=4.21 s nodo_antes=172.30.0.31:6379 | fondo hey: 6474 peticiones, 0 errores
+
+== falla redis (stop del maestro redis-2), repetición 3/3 ==
+ connected_slaves:1
+10:43:47.478 docker stop redis-2 (inyección)
+10:43:51.861 Sentinel anuncia nuevo maestro: redis-1 (+4384 ms)
+10:44:01.883 redis-2 volvió como réplica de redis-1
+1:X 28 Nov 2026 15:43:50.443 # +sdown master mymaster 172.30.0.32 6379
+1:X 28 Nov 2026 15:43:50.515 # +odown master mymaster 172.30.0.32 6379 #quorum 3/2
+1:X 28 Nov 2026 15:43:51.692 # +switch-master mymaster 172.30.0.32 6379 172.30.0.31 6379
+1:X 28 Nov 2026 15:43:53.714 # +sdown slave 172.30.0.32:6379 172.30.0.32 6379 @ mymaster 172.30.0.31 6379
+contador_antes=1331 contador_despues=1332
+rep 3: peticiones=590 ok=590 errores=0 p99=10 ms max=4271 ms afectadas=1 MTTR=4.40 s conmutacion=4.40 s nodo_antes=172.30.0.32:6379 | fondo hey: 6490 peticiones, 0 errores
+[ha-lab] 10:44:18
+ubuntu@so-lab:~/proyecto-ha$ 

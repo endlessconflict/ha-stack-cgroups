@@ -1,0 +1,48 @@
+[ha-lab] 10:03:27
+ubuntu@so-lab:~/proyecto-ha$ ./observa.sh disco
+
+== Sistemas de archivos del host ==
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sda1      ext4   19G  7.3G   12G  40% /
+inodos de /: 200964 usados de 2490368 (9%)
+
+== Dónde vive el dato de cada servicio ==
+servicio   ruta en el contenedor    fs        origen                                         tamaño
+lb         / (capa del contenedor)  overlay   escritura efímera                             88K
+assets     /usr/share/nginx/html    bind      /home/ubuntu/proyecto-ha/assets/www            102M
+assets     / (capa del contenedor)  overlay   escritura efímera                             84K
+app-1      / (capa del contenedor)  overlay   escritura efímera                             16K
+app-2      / (capa del contenedor)  overlay   escritura efímera                             16K
+redis-1    /data                    volume    redis-1-datos                                  16K
+redis-1    / (capa del contenedor)  overlay   escritura efímera                             24K
+redis-2    /data                    volume    redis-2-datos                                  20K
+redis-2    / (capa del contenedor)  overlay   escritura efímera                             24K
+sentinel-1 /conf/sentinel.conf      bind      /home/ubuntu/proyecto-ha/conf/sentinel.conf    4.0K
+sentinel-1 /data                    volume    13429211476e7004e112a9e59c5b39b6e8b82bfc9cd89a 8.0K
+sentinel-1 / (capa del contenedor)  overlay   escritura efímera                             8.0K
+sentinel-2 /conf/sentinel.conf      bind      /home/ubuntu/proyecto-ha/conf/sentinel.conf    4.0K
+sentinel-2 /data                    volume    d62c006d2dfd7d22af85eec239ce31686548fbccdb6191 8.0K
+sentinel-2 / (capa del contenedor)  overlay   escritura efímera                             8.0K
+sentinel-3 /conf/sentinel.conf      bind      /home/ubuntu/proyecto-ha/conf/sentinel.conf    4.0K
+sentinel-3 /data                    volume    19554c1f02d53837cdb60b67661f6d25cb011cd9ad827f 8.0K
+sentinel-3 / (capa del contenedor)  overlay   escritura efímera                             8.0K
+mysql-1    /var/lib/mysql           volume    mysql-1-datos                                  519M
+mysql-1    / (capa del contenedor)  overlay   escritura efímera                             56K
+mysql-2    /var/lib/mysql           volume    mysql-2-datos                                  600M
+mysql-2    / (capa del contenedor)  overlay   escritura efímera                             56K
+
+== Desde dentro: / es overlay, los volúmenes son ext4 del disco ==
+  mysql-1  Filesystem     Type     Size  Used Avail Use% Mounted on
+  mysql-1  overlay        overlay   19G  7.3G   12G  40% /
+  mysql-1  /dev/sda1      ext4      19G  7.3G   12G  40% /var/lib/mysql
+  redis-1  /dev/sda1            ext4           18.3G      7.2G     11.1G  39% /data
+  assets   /dev/sda1            ext4           18.3G      7.2G     11.1G  39% /etc/resolv.conf
+
+== docker system df ==
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          16        7         2.999GB   1.945GB (64%)
+Containers      15        11        462.8kB   65.54kB (14%)
+Local Volumes   10        10        1.225GB   0B (0%)
+Build Cache     44        0         360.8MB   8.656MB
+[ha-lab] 10:03:31
+ubuntu@so-lab:~/proyecto-ha$ 

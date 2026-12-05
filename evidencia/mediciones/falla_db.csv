@@ -1,0 +1,4 @@
+fecha,tipo,rep,modo,nodo_caido,nodo_nuevo,peticiones,errores,afectadas,p99_ms,max_ms,mttr_s,conmutacion_s,fondo_peticiones,fondo_errores,detalle
+2026-11-28T10:45:08-05:00,db,1,stop,mysql-1,mysql-2,612,0,1,84,1656,1.70,1.70,6633,0,confirmados=612;hallados=612;perdidos=0;filas_nuevas=7245;confirmadas_total=7245
+2026-11-28T10:45:51-05:00,db,2,stop,mysql-2,mysql-1,601,0,1,83,2465,2.57,2.57,6457,0,confirmados=601;hallados=601;perdidos=0;filas_nuevas=7058;confirmadas_total=7058
+2026-11-28T10:46:34-05:00,db,3,stop,mysql-1,mysql-2,612,0,1,86,1835,1.92,1.92,6610,0,confirmados=612;hallados=612;perdidos=0;filas_nuevas=7222;confirmadas_total=7222

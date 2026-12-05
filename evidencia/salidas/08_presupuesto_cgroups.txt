@@ -1,0 +1,44 @@
+[ha-lab] 10:05:07
+ubuntu@so-lab:~/proyecto-ha$ ./observa.sh presupuesto; echo; docker inspect app-1 -f "app-1 en Docker: NanoCpus={{.HostConfig.NanoCpus}} CpuShares={{.HostConfig.CpuShares}} Memory={{.HostConfig.Memory}} PidsLimit={{.HostConfig.PidsLimit}} OomScoreAdj={{.HostConfig.OomScoreAdj}}"; systemctl show $(basename $(cg app-1)) -p CPUQuotaPerSecUSec -p CPUWeight -p MemoryMax -p TasksMax
+servicio    cpu.max         weight memory.max   mem.low   mem.cur  pids   max oom_adj score
+lb          200000 100000      174       64M        0M        7M     3    64   -900    68
+assets      100000 100000      100      256M        0M        2M     2    64    200   800
+app-1       200000 100000      100      384M        0M       48M    26   128    500  1000
+app-2       200000 100000      100      384M        0M       47M    26   128    500  1000
+redis-1     200000 100000      100      256M        0M        3M     7    64    100   735
+redis-2     200000 100000      100      256M        0M        4M     8    64    100   735
+sentinel-1  25000 100000        59       32M        0M        3M     6    32   -500   336
+sentinel-2  25000 100000        59       32M        0M        3M     6    32   -500   336
+sentinel-3  25000 100000        59       32M        0M        3M     6    32   -500   336
+mysql-1     200000 100000      174      640M      384M      499M    38   256   -800   230
+mysql-2     200000 100000      174      640M      384M      574M    43   256   -800   247
+
+app-1 en Docker: NanoCpus=2000000000 CpuShares=1024 Memory=402653184 PidsLimit=128 OomScoreAdj=500
+CPUWeight=100
+CPUQuotaPerSecUSec=2s
+MemoryMax=402653184
+TasksMax=128
+[ha-lab] 10:05:10
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

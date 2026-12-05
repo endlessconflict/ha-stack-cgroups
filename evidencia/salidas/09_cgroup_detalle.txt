@@ -1,0 +1,44 @@
+[ha-lab] 10:05:12
+ubuntu@so-lab:~/proyecto-ha$ ./observa.sh cgroup app-1; echo; ./observa.sh cgroup $(db_primario)
+/sys/fs/cgroup/system.slice/docker-47c6f943022c4fdd8b00e3ba046984e7122f23d15fc79de04aa556a353efc8f0.scope
+  cpu.max         200000 100000
+  cpu.weight      100
+  memory.max      402653184
+  memory.high     max
+  memory.low      0
+  memory.current  50339840
+  memory.peak     73961472
+  pids.max        128
+  pids.current    26
+  cpu.stat:       usage_usec 2687655 user_usec 1916720 system_usec 770935 core_sched.force_idle_usec 0 nr_periods 548 nr_throttled 1 throttled_usec 47365 nr_bursts 0 burst_usec 0 
+  memory.events:  low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+  memory.stat:    anon=44M file=0M shmem=0M file_dirty=0M file_writeback=0M inactive_file=0M active_file=0M 
+  pids.events:    max 0
+  cpu.pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=212268
+  memory.pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+  io.pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+  io.stat:        
+  /proc/637594/oom_score_adj=500  oom_score=1000
+
+/sys/fs/cgroup/system.slice/docker-6e880b226913ccf12489fb45e5203f6cf0cce4f6f9320c51d4f1d1e12a361164.scope
+  cpu.max         200000 100000
+  cpu.weight      174
+  memory.max      671088640
+  memory.high     max
+  memory.low      402653184
+  memory.current  523612160
+  memory.peak     588865536
+  pids.max        256
+  pids.current    38
+  cpu.stat:       usage_usec 28466985 user_usec 19203869 system_usec 9263116 core_sched.force_idle_usec 0 nr_periods 2160 nr_throttled 0 throttled_usec 0 nr_bursts 0 burst_usec 0 
+  memory.events:  low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+  memory.stat:    anon=388M file=102M shmem=0M file_dirty=0M file_writeback=0M inactive_file=101M active_file=1M 
+  pids.events:    max 0
+  cpu.pressure: some avg10=0.67 avg60=0.41 avg300=0.15 total=1666729
+  memory.pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+  io.pressure: some avg10=0.00 avg60=0.22 avg300=0.90 total=6116989
+  io.stat:        8:0 rbytes=67141632 wbytes=706981888 rios=2062 wios=12225 dbytes=0 dios=0
+  /proc/628076/oom_score_adj=-800  oom_score=230
+[ha-lab] 10:05:14
+ubuntu@so-lab:~/proyecto-ha$ 
+

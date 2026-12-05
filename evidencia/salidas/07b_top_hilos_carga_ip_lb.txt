@@ -1,0 +1,45 @@
+[ha-lab] 10:07:22
+ubuntu@so-lab:~/proyecto-ha$ hey -z 14s -c 64 $URL_LB/api/catalogo >/dev/null & sleep 8; top -H -b -n 2 -d 2 -w 150 -o %CPU | awk "/^top -/ {n++} n==2" | sed -n "1,5p;7,38p"; wait
+[1] 733253
+top - 10:07:34 up  1:23,  3 users,  load average: 2.53, 3.16, 5.63
+Threads: 580 total,  15 running, 565 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 57.6 us, 34.6 sy,  0.0 ni,  1.9 id,  0.0 wa,  0.0 hi,  5.9 si,  0.0 st 
+MiB Mem :   2906.6 total,    103.1 free,   1825.0 used,   1179.6 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1081.6 avail Mem 
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 638064 ubuntu    20   0  766852 102596  55216 R  52.2   3.4   0:12.59 app-worker
+ 638224 ubuntu    20   0  768344 104480  55124 R  51.2   3.5   0:12.22 app-worker
+ 638063 ubuntu    20   0  731264 100000  55124 R  49.3   3.4   0:12.04 app-worker
+ 638228 ubuntu    20   0  731844 100820  55204 R  48.3   3.4   0:12.28 app-worker
+ 639136 message+  20   0   11772   4632   1148 R  16.6   0.2   0:03.57 nginx
+ 626376 dnsmasq   20   0   50008  14868   6312 S  15.6   0.5   0:05.01 redis-server
+ 639135 message+  20   0   11620   4528   1148 S  15.1   0.2   0:03.45 nginx
+ 733264 ubuntu    20   0 2039936  72300   7460 S   9.3   2.4   0:00.72 hey
+ 733255 ubuntu    20   0 2039936  72300   7460 S   7.3   2.4   0:00.77 hey
+ 733263 ubuntu    20   0 2039936  72300   7460 S   7.3   2.4   0:00.72 hey
+ 733259 ubuntu    20   0 2039936  72300   7460 S   6.8   2.4   0:00.22 hey
+ 733257 ubuntu    20   0 2039936  72300   7460 S   6.3   2.4   0:00.68 hey
+ 733261 ubuntu    20   0 2039936  72300   7460 S   6.3   2.4   0:00.68 hey
+ 733262 ubuntu    20   0 2039936  72300   7460 S   3.9   2.4   0:00.63 hey
+ 626685 dnsmasq   20   0   50148  11912   6332 S   2.9   0.4   0:11.81 io_thd_1
+ 735154 ubuntu    20   0   12360   5916   3740 R   1.5   0.2   0:00.07 top
+    814 message+  20   0    9904   5796   4780 S   1.0   0.2   0:03.04 dbus-daemon
+ 590749 root      20   0 2536940  65272  36896 R   1.0   2.2   0:01.71 containerd
+ 626410 dnsmasq   20   0   50008  14868   6312 S   1.0   0.5   0:24.35 io_thd_1
+ 713401 dnsmasq   20   0 2926384 477188  34268 S   1.0  16.0   0:00.25 connection
+ 635687 root      20   0    7876   3944   3524 S   1.0   0.1   0:01.12 bash
+ 638066 ubuntu    20   0  731264 100000  55124 S   1.0   3.4   0:00.28 node
+ 638067 ubuntu    20   0  731264 100000  55124 S   1.0   3.4   0:00.35 node
+ 638069 ubuntu    20   0  731264 100000  55124 S   1.0   3.4   0:00.31 node
+ 638071 ubuntu    20   0  766852 102596  55216 R   1.0   3.4   0:00.32 node
+ 638074 ubuntu    20   0  766852 102596  55216 R   1.0   3.4   0:00.33 node
+ 638234 ubuntu    20   0  768344 104480  55124 S   1.0   3.5   0:00.31 node
+ 638235 ubuntu    20   0  768344 104480  55124 S   1.0   3.5   0:00.32 node
+ 638245 ubuntu    20   0  731844 100820  55204 S   1.0   3.4   0:00.34 node
+ 638247 ubuntu    20   0  731844 100820  55204 S   1.0   3.4   0:00.33 node
+ 638248 ubuntu    20   0  731844 100820  55204 S   1.0   3.4   0:00.32 node
+[1]+  Done                    hey -z 14s -c 64 $URL_LB/api/catalogo > /dev/null
+[ha-lab] 10:07:38
+ubuntu@so-lab:~/proyecto-ha$ 
+
+

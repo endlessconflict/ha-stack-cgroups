@@ -1,0 +1,34 @@
+
+▶ Degradación vs muerte: memory.high y memory.max en Redis
+  memory.high por debajo del uso: el kernel frena cada asignación (p99 y PSI suben, Redis sigue respondiendo).
+  memory.max por debajo del uso: el OOM killer del cgroup mata a redis-server; dmesg lo registra y Sentinel conmuta.
+$ ./falla.sh memoria
+
+== Redis maestro redis-1: llenado hasta maxmemory (96 MB) con claves al azar ==
+SET: 45892.61 requests per second, p50=0.319 msec
+used_memory_human:95.61M  used_memory_rss_human:108.77M  maxmemory_human:96.00M  mem_fragmentation_ratio:1.14  
+evicted_keys:542463
+  memory.current=103 MiB (anon 102 MiB)  memory.high=max  memory.max=268435456
+  memory.events: high 10912 max 0 oom_kill 0 
+  PSI memoria: some avg10=0.00 avg60=0.29 avg300=1.38 total=9262998
+
+== Fase A: sin presión (memory.high=max), 3 repeticiones ==
+rep 1  SET: req/s=51020.41 media=0.318 ms p99=1.127 ms   GET: req/s=50000.00 media=0.223 ms p99=0.623 ms            stall de memoria en la corrida: 0 ms
+rep 2  SET: req/s=50000.00 media=0.328 ms p99=1.071 ms   GET: req/s=51020.41 media=0.225 ms p99=0.607 ms            stall de memoria en la corrida: 0 ms
+rep 3  SET: req/s=52083.33 media=0.319 ms p99=0.551 ms   GET: req/s=54945.05 media=0.205 ms p99=0.487 ms            stall de memoria en la corrida: 0 ms
+
+== Fase B: memory.high=100M, 2 % por debajo de la memoria anónima -> el kernel frena las asignaciones ==
+rep 1  SET: req/s=599.30 media=33.303 ms p99=563.199 ms   GET: req/s=58139.53 media=0.196 ms p99=0.503 ms            stall de memoria en la corrida: 3303 ms
+rep 2  SET: req/s=938.44 media=21.233 ms p99=518.911 ms   GET: req/s=973.14 media=20.409 ms p99=669.183 ms            stall de memoria en la corrida: 4816 ms
+rep 3  SET: req/s=331.83 media=60.202 ms p99=1549.311 ms   GET: req/s=41666.67 media=0.323 ms p99=0.367 ms            stall de memoria en la corrida: 6958 ms
+  memory.current=101 MiB (anon 100 MiB)  memory.high=105902080  memory.max=268435456
+  memory.events: high 52427 max 0 oom_kill 0 
+  PSI memoria: some avg10=44.28 avg60=19.14 avg300=6.04 total=24345265
+
+== Fase C: memory.max=84M, por debajo de la memoria anónima -> OOM killer del cgroup ==
+  /redis-1: estado=exited OOMKilled=true ExitCode=137
+323646 so-lab kernel: tee invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+325757 so-lab kernel: Memory cgroup out of memory: Killed process 1391139 (redis-server) total-vm:161996kB, anon-rss:103132kB, file-rss:6144kB, shmem-rss:0kB, UID:999 pgtables:336k
+325770 so-lab kernel: tee invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+Sentinel promovió a redis-2; la app sigue: {"valor":1,"redis":"172.30.0.32:6379","instancia":"app-2"}
+redis-1 arrancó con su presupuesto original (memory.max=268435456) y volvió como réplica

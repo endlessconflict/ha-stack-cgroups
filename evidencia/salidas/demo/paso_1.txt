@@ -1,0 +1,43 @@
+
+▶ Arquitectura viva: contenedores, IP fijas y el LB repartiendo
+  docker ps lista los contenedores; la IP sale de la red ha-net (comun.sh fija una por servicio).
+  Cada respuesta de la API trae 'instancia' (qué réplica respondió) y la cabecera X-Upstream que agrega nginx.
+$ docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}' | sort
+NAMES        STATUS                    PORTS
+app-1        Up 38 minutes (healthy)   3000/tcp
+app-2        Up 11 minutes (healthy)   3000/tcp
+assets       Up 24 minutes (healthy)   80/tcp
+lb           Up 51 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+mysql-1      Up 6 minutes (healthy)    3306/tcp, 33060/tcp
+mysql-2      Up 7 minutes (healthy)    3306/tcp, 33060/tcp
+redis-1      Up 9 minutes (healthy)    6379/tcp
+redis-2      Up 9 minutes (healthy)    6379/tcp
+sentinel-1   Up 29 minutes (healthy)   6379/tcp
+sentinel-2   Up 29 minutes (healthy)   6379/tcp
+sentinel-3   Up 29 minutes (healthy)   6379/tcp
+$ docker network inspect ha-net -f '{{range .Containers}}{{.Name}} {{.IPv4Address}}{{"\n"}}{{end}}' | sort
+
+app-1 172.30.0.21/24
+app-2 172.30.0.22/24
+assets 172.30.0.11/24
+lb 172.30.0.10/24
+mysql-1 172.30.0.51/24
+mysql-2 172.30.0.52/24
+redis-1 172.30.0.31/24
+redis-2 172.30.0.32/24
+sentinel-1 172.30.0.41/24
+sentinel-2 172.30.0.42/24
+sentinel-3 172.30.0.43/24
+$ for i in 1 2 3 4; do curl -s -D - http://172.30.0.10/api/estado | grep -iE 'x-upstream|instancia' | tr -d '\r'; done
+X-Instancia: app-2/15
+X-Upstream: 172.30.0.22:3000
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":17460,"misses":31,"uptime_s":670,"instancia":"app-2"}
+X-Instancia: app-1/15
+X-Upstream: 172.30.0.21:3000
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":425981,"misses":597,"uptime_s":2297,"instancia":"app-1"}
+X-Instancia: app-2/15
+X-Upstream: 172.30.0.22:3000
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":17460,"misses":31,"uptime_s":670,"instancia":"app-2"}
+X-Instancia: app-1/15
+X-Upstream: 172.30.0.21:3000
+{"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.32:6379","hits":425981,"misses":597,"uptime_s":2297,"instancia":"app-1"}

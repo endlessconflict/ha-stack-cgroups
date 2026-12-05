@@ -1,0 +1,45 @@
+[ha-lab] 10:40:12
+ubuntu@so-lab:~/proyecto-ha$ sudo journalctl -k -o short-precise --since "20 min ago" | grep -E "invoked oom-killer|oom-kill:|Memory cgroup out of memory|memory: usage|Tasks state|redis-server$" | tail -8 | cut -c1-158
+Nov 28 10:39:55.932910 so-lab kernel: memory: usage 112600kB, limit 92228kB, failcnt 52
+Nov 28 10:39:55.936390 so-lab kernel: Tasks state (memory values in pages):
+Nov 28 10:39:55.936423 so-lab kernel: [1019683]   999 1019683    38963    28444    26908     1536         0   335872        0           100 redis-server
+Nov 28 10:39:55.936446 so-lab kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=user.slice,mems_allowed=0,oom_memcg=/system.slice/docker-508
+Nov 28 10:39:55.936464 so-lab kernel: Memory cgroup out of memory: Killed process 1019683 (redis-server) total-vm:155852kB, anon-rss:107632kB, file-rss:6144kB
+Nov 28 10:39:55.936481 so-lab kernel: tee invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+Nov 28 10:39:55.937194 so-lab kernel: memory: usage 112504kB, limit 92228kB, failcnt 52
+Nov 28 10:39:55.938101 so-lab kernel: Tasks state (memory values in pages):
+[ha-lab] 10:40:15
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

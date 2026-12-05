@@ -1,0 +1,40 @@
+[ha-lab] 10:05:18
+ubuntu@so-lab:~/proyecto-ha$ docker exec lb nginx -T -c /etc/nginx/ha/nginx.conf 2>/dev/null | grep -E "^worker_processes|keepalive [0-9]|server 172|proxy_next_upstream |max_temp"; docker logs app-1 2>&1 | head -1; docker exec $(redis_maestro) redis-cli CONFIG GET io-threads | paste - -; docker exec $(redis_maestro) redis-cli CONFIG GET maxmemory | paste - -; sql $(db_primario) "SHOW VARIABLES WHERE Variable_name IN (\"max_connections\",\"thread_cache_size\",\"innodb_buffer_pool_size\",\"rpl_semi_sync_source_wait_point\")"; echo "--- worker_processes auto vs cuota de CPU (contenedor de prueba con --cpus 1)"; docker run -d --name prueba-auto --cpus 1 nginx:1.27-alpine >/dev/null; sleep 2; docker exec prueba-auto sh -c "grep worker_processes /etc/nginx/nginx.conf; echo workers: \$(ps -o args | grep -c \"[n]ginx: worker\")"; docker rm -f prueba-auto >/dev/null; echo "Node 22 con --cpus 1: availableParallelism=$(docker run --rm --cpus 1 node:22-alpine node -p "os.availableParallelism()")"
+worker_processes 2;              # = cpus del LB (cpu.max)
+        server 172.30.0.21:3000 max_fails=1 fail_timeout=3s;
+        server 172.30.0.22:3000 max_fails=1 fail_timeout=3s;
+        keepalive 32;
+        server 172.30.0.11:80;
+        keepalive 16;
+            proxy_next_upstream error timeout non_idempotent;
+            proxy_max_temp_file_size 0;    # respuestas grandes sin archivos temporales en disco
+[app-1] primario pid=7: 2 workers (APP_WORKERS=auto, availableParallelism=2, cpus=4, UV_THREADPOOL_SIZE=4)
+io-threads      2
+maxmemory       100663296
+innodb_buffer_pool_size 268435456
+max_connections 80
+rpl_semi_sync_source_wait_point AFTER_SYNC
+thread_cache_size       16
+--- worker_processes auto vs cuota de CPU (contenedor de prueba con --cpus 1)
+worker_processes  auto;
+workers: 4
+Node 22 con --cpus 1: availableParallelism=1
+[ha-lab] 10:05:24
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

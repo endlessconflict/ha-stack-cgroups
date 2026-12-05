@@ -1,0 +1,4 @@
+fecha,escenario,rep,herramienta,ruta,metodo,c,dur_s,rps,lat_media_ms,p99_ms,peticiones,errores,disco_r_s,disco_w_s,disco_r_await_ms,disco_w_await_ms,disco_util_pct
+2026-11-28T10:22:41-05:00,mysql-bp256m,1,wrk,/api/producto/%d?cache=0,GET,32,20,9592.08,3.45,10.69,191956,0,0.0,18.9,0.00,1.09,0.2
+2026-11-28T10:23:05-05:00,mysql-bp256m,2,wrk,/api/producto/%d?cache=0,GET,32,20,9522.52,3.5,11.13,190621,0,0.1,36.2,0.25,0.98,0.3
+2026-11-28T10:23:28-05:00,mysql-bp256m,3,wrk,/api/producto/%d?cache=0,GET,32,20,9533.29,3.47,10.66,190896,0,0.0,26.9,0.00,1.18,0.2

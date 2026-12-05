@@ -1,0 +1,4 @@
+fecha,escenario,rep,herramienta,ruta,metodo,c,dur_s,rps,lat_media_ms,p99_ms,peticiones,errores,disco_r_s,disco_w_s,disco_r_await_ms,disco_w_await_ms,disco_util_pct
+2026-11-28T10:13:56-05:00,app-1worker,1,hey,/api/catalogo,GET,64,20,4198.3,15.20,38.30,84094,0,0.0,0.0,0.25,0.00,0.0
+2026-11-28T10:14:20-05:00,app-1worker,2,hey,/api/catalogo,GET,64,20,4392.4,14.60,35.00,87923,0,0.0,33.4,0.00,0.59,0.2
+2026-11-28T10:14:43-05:00,app-1worker,3,hey,/api/catalogo,GET,64,20,4403.6,14.50,35.70,88160,0,0.0,29.5,0.00,1.07,0.3

@@ -1,0 +1,36 @@
+[ha-lab] 10:03:40
+ubuntu@so-lab:~/proyecto-ha$ ./observa.sh io 5
+planificador de E/S de sda: [none] mq-deadline 
+Linux 6.8.0-149-generic (so-lab)        11/28/26        _x86_64_        (4 CPU)
+
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0.00      0.00     0.00   0.00    0.00     0.00  576.00   3712.00     2.00   0.35    0.43     6.44    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.25   3.50
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00
+Linux 6.8.0-149-generic (so-lab)        11/28/26        _x86_64_        (4 CPU)
+
+10:03:48      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+Average:      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+Average:        0    626095     -1.00     -1.00     -1.00       0  nginx
+Average:      101    626161     -1.00     -1.00     -1.00       0  nginx
+Average:      999    626376     -1.00     -1.00     -1.00       0  redis-server
+Average:      999    626643     -1.00     -1.00     -1.00       0  redis-server
+Average:      999    628076     -1.00     -1.00     -1.00       0  mysqld
+Average:      999    628247     -1.00     -1.00     -1.00       0  mysqld
+[ha-lab] 10:03:53
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+

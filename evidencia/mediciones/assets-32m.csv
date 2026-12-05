@@ -1,0 +1,4 @@
+fecha,escenario,rep,herramienta,ruta,metodo,c,dur_s,rps,lat_media_ms,p99_ms,peticiones,errores,disco_r_s,disco_w_s,disco_r_await_ms,disco_w_await_ms,disco_util_pct
+2026-11-28T10:16:42-05:00,assets-32m,1,wrk,/grande/%d.bin,GET,32,20,1157.28,28.26,39.81,23169,0,1658.1,31.8,0.40,0.01,66.0
+2026-11-28T10:17:05-05:00,assets-32m,2,wrk,/grande/%d.bin,GET,32,20,1134.71,28.78,38.53,22716,0,1646.5,0.1,0.40,0.20,65.3
+2026-11-28T10:17:28-05:00,assets-32m,3,wrk,/grande/%d.bin,GET,32,20,1114.80,29.29,57.35,22324,0,1609.2,31.8,0.41,0.19,66.3

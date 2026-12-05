@@ -1,0 +1,4 @@
+fecha,escenario,rep,herramienta,ruta,metodo,c,dur_s,rps,lat_media_ms,p99_ms,peticiones,errores,disco_r_s,disco_w_s,disco_r_await_ms,disco_w_await_ms,disco_util_pct
+2026-11-28T10:32:59-05:00,escala-r3,1,hey,/api/catalogo,GET,64,20,5149.6,12.40,46.80,103064,0,0.3,0.0,1.04,0.00,0.2
+2026-11-28T10:33:23-05:00,escala-r3,2,hey,/api/catalogo,GET,64,20,5401.8,11.80,37.60,108139,0,0.1,12.4,0.40,0.42,0.3
+2026-11-28T10:33:46-05:00,escala-r3,3,hey,/api/catalogo,GET,64,20,5450.2,11.70,37.30,109097,0,0.1,41.2,0.10,0.85,0.3

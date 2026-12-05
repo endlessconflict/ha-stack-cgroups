@@ -1,0 +1,46 @@
+[ha-lab] 10:46:45
+ubuntu@so-lab:~/proyecto-ha$ ./falla.sh pids
+
+== pids.max de app-1: 128 tareas; en uso: 22 ==
+bomba: un shell dentro de app-1 lanza 300 procesos sleep en segundo plano
+sh: can't fork: Resource temporarily unavailable
+pids.current=127 de pids.max=128   pids.events: max 2
+sleep vivos dentro del cgroup: 105
+la app sigue respondiendo por el LB: {"pid":15,"workers":2,"threadpool":4,"db_primario":"172.30.0.52","redis":"172.30.0.31:6379","hits":415317,"mis
+21 s después (los sleep terminaron): pids.current=22
+[ha-lab] 10:47:11
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

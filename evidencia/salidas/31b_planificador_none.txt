@@ -1,0 +1,45 @@
+[ha-lab] 10:48:59
+ubuntu@so-lab:~/proyecto-ha$ echo none | sudo tee /sys/block/sda/queue/scheduler >/dev/null; cat /sys/block/sda/queue/scheduler; ./load.sh sched-none /api/pedido -m POST -c 32 -d 20 -r 3 2>&1 | grep -E "rep |promedio|=="
+[none] mq-deadline 
+== sched-none: hey POST http://172.30.0.10/api/pedido  c=32  20s x 3 ==
+rep 1/3  req/s=696.6  media=45.90 ms  p99=169.80 ms  errores=0/13961  | sda: r/s=2.1 w/s=1994.0 r_await=1.77 w_await=3.42 %util=86.6
+rep 2/3  req/s=757.6  media=42.20 ms  p99=157.60 ms  errores=0/15179  | sda: r/s=2.2 w/s=2166.7 r_await=1.29 w_await=3.09 %util=86.3
+rep 3/3  req/s=993.1  media=32.20 ms  p99=158.80 ms  errores=0/19891  | sda: r/s=2.6 w/s=2697.9 r_await=0.61 w_await=3.02 %util=82.5
+promedio 3 rep: req/s=815.8 ± 156.6  media=40.10 ms  p99=162.07 ± 6.72 ms  errores=0
+[ha-lab] 10:50:08
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

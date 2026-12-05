@@ -1,0 +1,44 @@
+[ha-lab] 10:04:43
+ubuntu@so-lab:~/proyecto-ha$ ./observa.sh hilos redis-1; echo; p=$(db_primario); echo "mysqld de $p, hilos por nombre (ps -L):"; ps -L -o comm= -p $(pid_de $p) | sort | uniq -c | sort -rn | awk "{printf \"%3d %-16s\", \$1, \$2; if (NR%6==0) print \"\"}"; echo; echo "/proc/$(pid_de $p)/task: $(ls /proc/$(pid_de $p)/task | wc -l) hilos"
+PID principal en el host: 626376   /proc/626376/task: 7 hilos   Threads: 7
+    PID     TID    PPID COMMAND         PSR STAT %CPU   RSS
+ 626376  626376  626352 redis-server      3 Ssl   0.4  9596
+ 626376  626407  626352 bio_close_file    2 Ssl   0.0  9596
+ 626376  626408  626352 bio_aof           3 Ssl   0.0  9596
+ 626376  626409  626352 bio_lazy_free     1 Ssl   0.0  9596
+ 626376  626410  626352 io_thd_1          0 Rsl   6.5  9596
+ 626376  626411  626352 jemalloc_bg_thd   0 Ssl   0.0  9596
+ 626376  626412  626352 jemalloc_bg_thd   2 Ssl   0.0  9596
+
+mysqld de mysql-1, hilos por nombre (ps -L):
+  7 connection        1 ss_ack            1 sig_handler       1 mysqld            1 ib_srv_purge      1 ib_srv_mon      
+  1 ib_srv_lock_to    1 ib_srv_err_mon    1 ib_src_main       1 ib_pg_flush_co    1 ib_log_writer     1 ib_log_wr_notif 
+  1 ib_log_flush      1 ib_log_fl_notif   1 ib_log_files_g    1 ib_log_checkpt    1 ib_io_wr-4        1 ib_io_wr-3      
+  1 ib_io_wr-2        1 ib_io_wr-1        1 ib_io_rd-4        1 ib_io_rd-3        1 ib_io_rd-2        1 ib_io_rd-1      
+  1 ib_io_ibuf        1 ib_fts_opt        1 ib_dict_stats     1 ib_clone_gtid     1 ib_buf_resize     1 ib_buf_dump     
+  1 gtid_zip          1 evt_sched       
+/proc/628076/task: 38 hilos
+[ha-lab] 10:04:46
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

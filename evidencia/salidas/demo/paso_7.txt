@@ -1,0 +1,17 @@
+
+▶ Falla 2: se detiene el maestro Redis (Sentinel)
+  sondeo.sh incrementa un contador en Redis. Si después de la conmutación sigue desde el mismo número,
+  la réplica tenía los datos (continuidad de la caché). Los eventos +sdown/+odown/+switch-master salen del log del Sentinel.
+$ ./falla.sh redis -r 1
+
+== falla redis (stop del maestro redis-2), repetición 1/1 ==
+role:master connected_slaves:1 
+10:54:57.306 docker stop redis-2 (inyección)
+10:55:00.960 Sentinel anuncia nuevo maestro: redis-1 (+3654 ms)
+10:55:11.607 redis-2 volvió como réplica de redis-1
+1:X 28 Nov 2026 15:54:59.569 # +sdown master mymaster 172.30.0.32 6379
+1:X 28 Nov 2026 15:55:00.677 # +odown master mymaster 172.30.0.32 6379 #quorum 3/2
+1:X 28 Nov 2026 15:55:00.833 # +switch-master mymaster 172.30.0.32 6379 172.30.0.31 6379
+1:X 28 Nov 2026 15:55:02.888 # +sdown slave 172.30.0.32:6379 172.30.0.32 6379 @ mymaster 172.30.0.31 6379
+contador_antes=2343 contador_despues=2344
+rep 1: peticiones=603 ok=603 errores=0 p99=13 ms max=3617 ms afectadas=1 MTTR=3.81 s conmutacion=3.81 s nodo_antes=172.30.0.32:6379 | fondo hey: 6510 peticiones, 0 errores

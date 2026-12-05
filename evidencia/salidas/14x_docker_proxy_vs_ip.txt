@@ -1,0 +1,45 @@
+[ha-lab] 10:07:40
+ubuntu@so-lab:~/proyecto-ha$ URL_LB=http://127.0.0.1:8080 ./load.sh lb-via-docker-proxy /api/catalogo -c 64 -d 20 -r 3 2>&1 | grep -E "rep |promedio|==|app-|  lb"; ./load.sh lb-ip-directa /api/catalogo -c 64 -d 20 -r 3 2>&1 | grep -E "rep |promedio|==|app-|  lb"
+== lb-via-docker-proxy: hey GET http://127.0.0.1:8080/api/catalogo  c=64  20s x 3 ==
+rep 1/3  req/s=4344.1  media=14.70 ms  p99=48.40 ms  errores=0/86938  | sda: r/s=0.1 w/s=28.2 r_await=0.30 w_await=1.26 %util=0.2
+  app-1       105.8    0.0       0    119MB    32     27.5      0.0     0.0     0.0
+  app-2       105.3    0.0       0    117MB    32     27.7      0.0     0.0     0.0
+  lb           29.8    0.0       0      9MB     3     14.7      0.0     0.0     0.0
+rep 2/3  req/s=4909.8  media=13.00 ms  p99=42.90 ms  errores=0/98301  | sda: r/s=0.0 w/s=29.0 r_await=0.00 w_await=1.75 %util=0.3
+  app-1       107.9    0.0       0    120MB    31     28.5      0.0     0.0     0.0
+  app-2       108.0    0.0       0    117MB    26     27.6      0.0     0.0     0.0
+  lb           30.4    0.0       0      9MB     4     14.5      0.0     0.0     0.0
+rep 3/3  req/s=4865.7  media=13.10 ms  p99=38.70 ms  errores=0/97404  | sda: r/s=0.1 w/s=22.2 r_await=0.40 w_await=1.11 %util=0.2
+  app-1       106.4    0.0       0    118MB    26     27.4      0.0     0.0     0.0
+  app-2       107.3    0.0       0    117MB    26     27.8      0.0     0.0     0.0
+  lb           30.8    0.0       0     12MB     8     14.9      0.0     0.0     0.0
+promedio 3 rep: req/s=4706.5 ± 314.7  media=13.60 ms  p99=43.33 ± 4.86 ms  errores=0
+== lb-ip-directa: hey GET http://172.30.0.10/api/catalogo  c=64  20s x 3 ==
+rep 1/3  req/s=5393.9  media=11.90 ms  p99=34.60 ms  errores=0/107951  | sda: r/s=0.1 w/s=1.4 r_await=0.10 w_await=0.68 %util=0.1
+  app-1       116.6    0.0       0    119MB    32     26.1      0.0     0.0     0.0
+  app-2       116.7    0.0       0    119MB    26     25.8      0.0     0.0     0.0
+  lb           33.9    0.0       0     11MB     9     15.3      0.0     0.0     0.0
+rep 2/3  req/s=5476.8  media=11.70 ms  p99=33.60 ms  errores=0/109666  | sda: r/s=0.0 w/s=28.8 r_await=0.00 w_await=1.64 %util=0.2
+  app-1       117.5    0.0       0    125MB    32     26.3      0.0     0.0     0.0
+  app-2       116.8    0.0       0    118MB    32     26.8      0.0     0.0     0.0
+  lb           33.9    0.0       0     10MB     3     16.0      0.0     0.0     0.0
+rep 3/3  req/s=5342.1  media=12.00 ms  p99=36.20 ms  errores=0/106925  | sda: r/s=0.0 w/s=26.8 r_await=0.00 w_await=6.09 %util=0.7
+  app-1       115.9    0.0       0    122MB    26     26.8      0.0     0.0     0.0
+  app-2       116.8    0.0       0    121MB    32     26.5      0.0     0.0     0.0
+  lb           33.7    0.0       0     10MB     4     15.3      0.0     0.0     0.0
+promedio 3 rep: req/s=5404.3 ± 67.9  media=11.87 ms  p99=34.80 ± 1.31 ms  errores=0
+[ha-lab] 10:09:56
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+

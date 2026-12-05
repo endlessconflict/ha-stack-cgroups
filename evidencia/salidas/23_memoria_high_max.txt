@@ -1,0 +1,45 @@
+[ha-lab] 10:39:17
+ubuntu@so-lab:~/proyecto-ha$ ./falla.sh memoria
+
+== Redis maestro redis-1: llenado hasta maxmemory (96 MB) con claves al azar ==
+SET: 30584.16 requests per second, p50=0.399 msec
+used_memory_human:95.61M  used_memory_rss_human:112.46M  maxmemory_human:96.00M  mem_fragmentation_ratio:1.18  
+evicted_keys:218483
+  memory.current=112 MiB (anon 106 MiB)  memory.high=max  memory.max=268435456
+  memory.events: high 0 max 0 oom_kill 0 
+  PSI memoria: some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+== Fase A: sin presión (memory.high=max), 3 repeticiones ==
+rep 1  SET: req/s=31446.54 media=0.499 ms p99=2.423 ms   GET: req/s=39062.50 media=0.300 ms p99=1.359 ms            stall de memoria en la corrida: 0 ms
+rep 2  SET: req/s=24875.62 media=0.611 ms p99=1.655 ms   GET: req/s=34722.22 media=0.351 ms p99=1.471 ms            stall de memoria en la corrida: 0 ms
+rep 3  SET: req/s=43103.45 media=0.356 ms p99=1.271 ms   GET: req/s=45045.04 media=0.265 ms p99=0.791 ms            stall de memoria en la corrida: 0 ms
+
+== Fase B: memory.high=104M, 2 % por debajo de la memoria anónima -> el kernel frena las asignaciones ==
+rep 1  no terminó en 120 s         stall de memoria en la corrida: 9921 ms
+rep 2  no terminó en 120 s         stall de memoria en la corrida: 1315 ms
+rep 3  no terminó en 120 s         stall de memoria en la corrida: 1524 ms
+  memory.current=107 MiB (anon 106 MiB)  memory.high=109654016  memory.max=268435456
+  memory.events: high 18517 max 0 oom_kill 0 
+  PSI memoria: some avg10=48.56 avg60=16.94 avg300=4.02 total=12774457
+
+== Fase C: memory.max=90M, por debajo de la memoria anónima -> OOM killer del cgroup ==
+  /redis-1: estado=exited OOMKilled=true ExitCode=137
+930352 so-lab kernel: tee invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+936464 so-lab kernel: Memory cgroup out of memory: Killed process 1019683 (redis-server) total-vm:155852kB, anon-rss:107632kB, file-rss:6144kB, shmem-rss:0kB, UID:999 pgtables:328k
+936481 so-lab kernel: tee invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+Sentinel promovió a redis-2; la app sigue: {"valor":1,"redis":"172.30.0.32:6379","instancia":"app-3"}
+redis-1 arrancó con su presupuesto original (memory.max=268435456) y volvió como réplica
+[ha-lab] 10:40:09
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+

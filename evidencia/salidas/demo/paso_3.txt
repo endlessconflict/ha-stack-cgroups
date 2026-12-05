@@ -1,0 +1,41 @@
+
+▶ Módulo II: presupuesto del kernel (cgroups v2) y protección ante el OOM
+  Docker traduce --cpus, --memory, --memory-reservation, --pids-limit y --oom-score-adj a archivos del cgroup.
+  cpu.max '200000 100000' = 200 ms de CPU por cada periodo de 100 ms = 2 CPU. oom_score_adj y oom_score salen de /proc/<pid>/.
+$ ./observa.sh presupuesto
+servicio    cpu.max         weight memory.max   mem.low   mem.cur  pids   max oom_adj score
+lb          200000 100000      174       64M        0M        9M     3    64   -900    68
+assets      100000 100000      100      256M        0M      103M     2    64    200   800
+app-1       200000 100000      100      384M        0M      117M    22   128    500  1000
+app-2       200000 100000      100      384M        0M      105M    22   128    500  1000
+redis-1     200000 100000      100      256M        0M       98M     7    64    100   756
+redis-2     200000 100000      100      256M        0M      103M     7    64    100   758
+sentinel-1  25000 100000        59       32M        0M        6M     6    32   -500   336
+sentinel-2  25000 100000        59       32M        0M        3M     6    32   -500   336
+sentinel-3  25000 100000        59       32M        0M        3M     6    32   -500   336
+mysql-1     200000 100000      174      640M      384M      591M    43   256   -800   230
+mysql-2     200000 100000      174      640M      384M      617M    66   256   -800   242
+$ ./observa.sh cgroup app-1
+/sys/fs/cgroup/system.slice/docker-90c86b8f791ceab1954a85b24a2d8c482ec5b1703ba41f2adc07832b36d5c66a.scope
+  cpu.max         200000 100000
+  cpu.weight      100
+  memory.max      402653184
+  memory.high     max
+  memory.low      0
+  memory.current  123068416
+  memory.peak     151678976
+  pids.max        128
+  pids.current    22
+  cpu.stat:       usage_usec 624921003 user_usec 408906172 system_usec 216014831 core_sched.force_idle_usec 0 nr_periods 14838 nr_throttled 96 throttled_usec 490047 nr_bursts 0 burst_usec 0 
+  memory.events:  low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+  memory.stat:    anon=110M file=1M shmem=0M file_dirty=0M file_writeback=0M inactive_file=0M active_file=0M 
+  pids.events:    max 10
+  cpu.pressure: some avg10=27.66 avg60=10.00 avg300=6.05 total=186066218
+  memory.pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+  io.pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=23468
+  io.stat:        8:0 rbytes=3301376 wbytes=0 rios=267 wios=0 dbytes=0 dios=0
+  /proc/862828/oom_score_adj=500  oom_score=1000
+$ systemctl show $(basename $(cg app-1)) -p CPUQuotaPerSecUSec -p MemoryMax -p TasksMax
+CPUQuotaPerSecUSec=2s
+MemoryMax=402653184
+TasksMax=128

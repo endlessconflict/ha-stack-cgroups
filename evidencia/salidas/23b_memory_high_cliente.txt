@@ -1,0 +1,46 @@
+[ha-lab] 10:51:57
+ubuntu@so-lab:~/proyecto-ha$ ./falla.sh alto
+
+== Redis maestro redis-1 (anon 102 MiB): latencia que ve el cliente, sin y con memory.high ==
+sin presión              peticiones=273 ok=273 errores=0 p99=31 ms max=50 ms
+                          stall de memoria en la ventana: 0 ms; memory.events: high 0
+memory.high=102M          peticiones=149 ok=149 errores=0 p99=2008 ms max=2906 ms
+                          stall de memoria en la ventana: 9182 ms; memory.events: high 10895
+memory.high vuelve a max; Redis sigue vivo: PONG
+[ha-lab] 10:52:31
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

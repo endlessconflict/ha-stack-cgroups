@@ -1,0 +1,43 @@
+[ha-lab] 10:21:30
+ubuntu@so-lab:~/proyecto-ha$ p=$(db_primario); sql $p "SET GLOBAL innodb_buffer_pool_size = 256*1024*1024"; sleep 8; sql $p "SELECT CONCAT(\"buffer pool de \", @@hostname, \": \", @@innodb_buffer_pool_size/1048576, \" MiB\")"; N_ARCHIVOS=200000 PATRON="/api/producto/%d?cache=0" wrk -t2 -c32 -d40s -s carga/aleatorio.lua http://127.0.0.1:8080 >/dev/null; sql $p "SHOW GLOBAL STATUS LIKE \"Innodb_buffer_pool_read%s\""; N_ARCHIVOS=200000 ./load.sh mysql-bp256m "/api/producto/%d?cache=0" --wrk -c 32 -d 20 -r 3 2>&1 | grep -vE "^  (assets|redis-2|lb)"; sql $p "SHOW GLOBAL STATUS LIKE \"Innodb_buffer_pool_read%s\""
+buffer pool de mysql-1: 256.0000 MiB
+Innodb_buffer_pool_read_requests        3506943
+Innodb_buffer_pool_reads        289177
+
+== mysql-bp256m: wrk GET http://172.30.0.10/api/producto/%d?cache=0  c=32  20s x 3 ==
+rep 1/3  req/s=9592.08  media=3.45 ms  p99=10.69 ms  errores=0/191956  | sda: r/s=0.0 w/s=18.9 r_await=0.00 w_await=1.09 %util=0.2
+  cgroup       cpu%   thr%  nr_thr  mem_max  pids psi_cpu%  psi_io% io_r_MB io_w_MB
+  app-1        88.7    0.0       0     99MB    23     25.9      0.0     0.0     0.0
+  app-2        89.6    0.0       0    100MB    24     26.4      0.0     0.0     0.0
+  mysql-1      79.3    0.0       0    444MB    72     34.7      0.0     0.0     0.0
+  mysql-2       5.1    0.0       0    462MB    43      1.4      0.0     0.0     0.0
+  redis-1       5.9    0.0       0      7MB    11      1.8      0.0     0.0     0.0
+rep 2/3  req/s=9522.52  media=3.5 ms  p99=11.13 ms  errores=0/190621  | sda: r/s=0.1 w/s=36.2 r_await=0.25 w_await=0.98 %util=0.3
+  cgroup       cpu%   thr%  nr_thr  mem_max  pids psi_cpu%  psi_io% io_r_MB io_w_MB
+  app-1        89.1    0.0       0    102MB    24     26.1      0.0     0.0     0.0
+  app-2        88.8    0.0       0    102MB    22     26.4      0.0     0.0     0.0
+  mysql-1      78.5    0.0       0    444MB    72     34.0      0.0     0.0     0.0
+  mysql-2       4.8    0.0       0    462MB    44      1.4      0.0     0.0     0.0
+  redis-1       5.8    0.0       0      7MB    14      1.8      0.0     0.0     0.0
+rep 3/3  req/s=9533.29  media=3.47 ms  p99=10.66 ms  errores=0/190896  | sda: r/s=0.0 w/s=26.9 r_await=0.00 w_await=1.18 %util=0.2
+  cgroup       cpu%   thr%  nr_thr  mem_max  pids psi_cpu%  psi_io% io_r_MB io_w_MB
+  app-1        88.9    0.0       0    103MB    22     26.6      0.0     0.0     0.0
+  app-2        89.2    0.0       0    104MB    28     26.9      0.0     0.0     0.0
+  mysql-1      78.3    0.0       0    443MB    72     33.8      0.0     0.0     0.0
+  mysql-2       5.0    0.0       0    463MB    44      1.4      0.0     0.0     0.0
+  redis-1       6.0    0.0       0      6MB     8      2.6      0.0     0.0     0.0
+promedio 3 rep: req/s=9549.3 ± 37.4  media=3.47 ms  p99=10.83 ± 0.26 ms  errores=0
+Innodb_buffer_pool_read_requests        5256263
+Innodb_buffer_pool_reads        289177
+[ha-lab] 10:23:28
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+

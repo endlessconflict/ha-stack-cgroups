@@ -1,0 +1,19 @@
+
+▶ Falla 3: se detiene el primario MySQL (vigía)
+  sondeo.sh escribe pedidos con id propio. Al final se cuentan en el primario nuevo: confirmados = hallados.
+  El vigía es un servicio de systemd; su registro sale de journalctl -u ha-vigia-db.
+$ ./falla.sh db -r 1
+
+== falla db (stop del primario mysql-2), repetición 1/1 ==
+10:55:36.661 docker stop mysql-2 (inyección)
+10:55:38.525 primario nuevo: mysql-1 (+1865 ms)
+10:55:48.675 mysql-2 terminó de apagarse
+10:55:37.733 primario mysql-2 sin respuesta 3 veces seguidas: promuevo mysql-1
+10:55:38.096 mysql-1 aplicó todo lo recibido en 364 ms
+10:55:38.308 promovido mysql-1 en 500 ms; gtid_executed=8826f62e-eb3c-11f1-ad5a-76546b390262:1-196990,8866c2e6-eb3c-11f1-9c17-3a44fe16d9ee:1-156664
+10:55:51.240 mysql-2 reincorporado como réplica de mysql-1
+sondeo: 625 confirmados, 625 en mysql-1, 625 en mysql-2 (réplica) -> perdidos: 0
+filas nuevas en pedidos: 7379; confirmadas al cliente (sondeo + hey): 7379
+gtid_executed mysql-1: 8826f62e-eb3c-11f1-ad5a-76546b390262:1-202673,8866c2e6-eb3c-11f1-9c17-3a44fe16d9ee:1-156664
+gtid_executed mysql-2: 8826f62e-eb3c-11f1-ad5a-76546b390262:1-202673,8866c2e6-eb3c-11f1-9c17-3a44fe16d9ee:1-156664
+rep 1: peticiones=625 ok=625 errores=0 p99=78 ms max=1651 ms afectadas=1 MTTR=1.74 s conmutacion=1.74 s nodo_antes=172.30.0.52 | fondo hey: 6754 peticiones, 0 errores

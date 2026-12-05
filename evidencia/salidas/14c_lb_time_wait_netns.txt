@@ -1,0 +1,41 @@
+[ha-lab] 10:25:23
+ubuntu@so-lab:~/proyecto-ha$ for k in 32 0; do LB_KEEPALIVE=$k ./stack_up.sh 2>&1 | grep -E "recargado"; sleep 65; hey -z 12s -c 64 $URL_LB/api/catalogo > /tmp/hey_$k.txt & sleep 9; echo "keepalive=$k  TIME_WAIT en el netns del LB: $(sudo nsenter -t $(pid_de lb) -n ss -tan state time-wait | tail -n +2 | wc -l)  establecidas LB->app: $(sudo nsenter -t $(pid_de lb) -n ss -tan state established "( dport = :3000 )" | tail -n +2 | wc -l)  TIME_WAIT en el host: $(ss -tan state time-wait | tail -n +2 | wc -l)"; wait; grep -E "Requests/sec" /tmp/hey_$k.txt; done; echo "tcp_max_tw_buckets en el netns del LB: $(sudo nsenter -t $(pid_de lb) -n sysctl -n net.ipv4.tcp_max_tw_buckets)   avisos de desborde en dmesg: $(sudo dmesg | grep -c "time wait bucket table overflow")"; ./stack_up.sh 2>&1 | grep -E "recargado"
+LB recargado con 2 réplicas (nginx -s reload: workers nuevos, los viejos terminan lo que tienen)
+[1] 1068317
+keepalive=32  TIME_WAIT en el netns del LB: 398  establecidas LB->app: 106  TIME_WAIT en el host: 0
+[1]+  Done                    hey -z 12s -c 64 $URL_LB/api/catalogo > /tmp/hey_$k.txt
+  Requests/sec: 5188.4474
+LB recargado con 2 réplicas (nginx -s reload: workers nuevos, los viejos terminan lo que tienen)
+[1] 1092168
+keepalive=0  TIME_WAIT en el netns del LB: 16384  establecidas LB->app: 63  TIME_WAIT en el host: 0
+[1]+  Done                    hey -z 12s -c 64 $URL_LB/api/catalogo > /tmp/hey_$k.txt
+  Requests/sec: 2889.9398
+tcp_max_tw_buckets en el netns del LB: 16384   avisos de desborde en dmesg: 0
+LB recargado con 2 réplicas (nginx -s reload: workers nuevos, los viejos terminan lo que tienen)
+[ha-lab] 10:28:06
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

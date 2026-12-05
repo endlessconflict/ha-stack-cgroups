@@ -1,0 +1,11 @@
+
+▶ Falla 1: se detiene una réplica de la app
+  Tráfico de fondo con hey y sondeo.sh pidiendo cada 50 ms; a los 8 s docker stop app-2.
+  nginx reintenta en la otra réplica (proxy_next_upstream): el cliente no debe ver errores.
+$ ./falla.sh app -r 1
+
+== falla app (stop app-2), repetición 1/1 ==
+10:54:19.947 stop app-2 (inyección)
+10:54:32.206 app-2 de vuelta
+nginx registró 16 avisos de upstream (conexiones fallidas que reintentó en otra réplica)
+rep 1: peticiones=613 ok=613 errores=0 p99=8 ms max=1000 ms afectadas=0 MTTR=0.00 s conmutacion=- nodo_antes=- | fondo hey: 6728 peticiones, 0 errores

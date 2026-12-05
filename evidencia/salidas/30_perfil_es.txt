@@ -1,0 +1,42 @@
+[ha-lab] 10:47:15
+ubuntu@so-lab:~/proyecto-ha$ hey -z 22s -c 32 -m POST -T application/json -d "{\"cantidad\":1}" $URL_LB/api/pedido >/dev/null & sleep 4; ./observa.sh io 10; for c in $(db_primario) $(redis_maestro); do echo "$c io.stat: $(cat $(cg $c)/io.stat)"; done; wait
+[1] 1487453
+planificador de E/S de sda: [none] mq-deadline 
+Linux 6.8.0-149-generic (so-lab)        11/28/26        _x86_64_        (4 CPU)
+
+
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              6.00     72.00     0.00   0.00    0.33    12.00 3239.00  39576.00  2165.00  40.06    0.96    12.22    1.00      4.00     0.00   0.00    1.00     4.00  989.00    1.24    4.34  76.20
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              4.00     40.00     0.00   0.00    0.50    10.00 3056.00  47908.00  2228.00  42.17    0.92    15.68    0.00      0.00     0.00   0.00    0.00     0.00 1037.00    1.27    4.12  77.40
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              4.00     40.00     0.00   0.00    0.25    10.00 3133.00  48664.00  2368.00  43.05    0.86    15.53    1.00      4.00     0.00   0.00    1.00     4.00 1103.00    1.27    4.08  76.80
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              7.00     88.00     0.00   0.00    0.29    12.57 3272.00  49416.00  2521.00  43.52    1.02    15.10    1.00      4.00     0.00   0.00    0.00     4.00 1145.00    1.13    4.63  76.50
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              2.00      8.00     0.00   0.00    0.00     4.00 3386.00  53880.00  2737.00  44.70    0.79    15.91    0.00      0.00     0.00   0.00    0.00     0.00 1169.00    1.09    3.94  76.60
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              4.00     40.00     0.00   0.00    0.50    10.00 2848.00  36880.00  2462.00  46.37    0.95    12.95    1.00      4.00     0.00   0.00    1.00     4.00 1174.00    1.13    4.04  74.30
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              4.00     40.00     0.00   0.00    0.25    10.00 3328.00  48932.00  2702.00  44.81    0.75    14.70    1.00      4.00     0.00   0.00    0.00     4.00 1237.00    1.10    3.85  76.30
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              2.00      8.00     0.00   0.00    0.50     4.00 3342.00  49328.00  2689.00  44.59    0.74    14.76    1.00      4.00     0.00   0.00    1.00     4.00 1205.00    1.07    3.77  77.30
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              2.00      8.00     0.00   0.00    0.00     4.00 3335.00  49392.00  2583.00  43.65    0.77    14.81    1.00      4.00     0.00   0.00    0.00     4.00 1202.00    1.11    3.89  75.90
+Device            r/s     rkB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wkB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dkB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+sda              5.00     56.00     0.00   0.00    0.40    11.20 3368.00  48820.00  2612.00  43.68    0.75    14.50    0.00      0.00     0.00   0.00    0.00     0.00 1227.00    1.07    3.85  74.40
+Linux 6.8.0-149-generic (so-lab)        11/28/26        _x86_64_        (4 CPU)
+
+10:47:32      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+Average:      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+Average:        0   1101690      0.00      0.00      0.00       0  nginx
+Average:      101   1101828      0.00      0.00      0.00       0  nginx
+Average:      999   1391139      2.80     38.00      0.00       0  redis-server
+Average:      999   1408826      2.80     38.80      0.00       0  redis-server
+Average:      999   1447119      0.00  17933.20      0.00       0  mysqld
+Average:      999   1465405      8.00  14120.40      0.00       0  mysqld
+[1]+  Done                    hey -z 22s -c 32 -m POST -T application/json -d "{\"cantidad\":1}" $URL_LB/api/pedido > /dev/null
+mysql-2 io.stat: 8:0 rbytes=102461440 wbytes=1028083712 rios=3367 wios=74491 dbytes=0 dios=0
+redis-1 io.stat: 8:0 rbytes=79212544 wbytes=155262976 rios=825 wios=583 dbytes=0 dios=0
+[ha-lab] 10:47:42
+ubuntu@so-lab:~/proyecto-ha$ 

@@ -1,0 +1,43 @@
+[ha-lab] 10:44:22
+ubuntu@so-lab:~/proyecto-ha$ ./falla.sh db -r 3 2>&1 | grep -vE "^gtid_executed"
+
+== falla db (stop del primario mysql-1), repetición 1/3 ==
+10:44:33.120 docker stop mysql-1 (inyección)
+10:44:35.234 primario nuevo: mysql-2 (+2114 ms)
+10:44:45.187 mysql-1 terminó de apagarse
+10:44:34.183 primario mysql-1 sin respuesta 3 veces seguidas: promuevo mysql-2
+10:44:34.548 mysql-2 aplicó todo lo recibido en 364 ms
+10:44:34.808 promovido mysql-2 en 509 ms; gtid_executed=8826f62e-eb3c-11f1-ad5a-76546b390262:1-189856
+10:44:50.373 mysql-1 reincorporado como réplica de mysql-2
+sondeo: 612 confirmados, 612 en mysql-2, 612 en mysql-1 (réplica) -> perdidos: 0
+filas nuevas en pedidos: 7245; confirmadas al cliente (sondeo + hey): 7245
+rep 1: peticiones=612 ok=612 errores=0 p99=84 ms max=1656 ms afectadas=1 MTTR=1.70 s conmutacion=1.70 s nodo_antes=172.30.0.51 | fondo hey: 6633 peticiones, 0 errores
+
+== falla db (stop del primario mysql-2), repetición 2/3 ==
+10:45:19.867 docker stop mysql-2 (inyección)
+10:45:22.826 primario nuevo: mysql-1 (+2959 ms)
+10:45:31.870 mysql-2 terminó de apagarse
+10:45:21.613 primario mysql-2 sin respuesta 3 veces seguidas: promuevo mysql-1
+10:45:22.065 mysql-1 aplicó todo lo recibido en 452 ms
+10:45:22.490 promovido mysql-1 en 787 ms; gtid_executed=8826f62e-eb3c-11f1-ad5a-76546b390262:1-189880,8866c2e6-eb3c-11f1-9c17-3a44fe16d9ee:1-7218
+10:45:35.293 mysql-2 reincorporado como réplica de mysql-1
+sondeo: 601 confirmados, 601 en mysql-1, 601 en mysql-2 (réplica) -> perdidos: 0
+filas nuevas en pedidos: 7058; confirmadas al cliente (sondeo + hey): 7058
+rep 2: peticiones=601 ok=601 errores=0 p99=83 ms max=2465 ms afectadas=1 MTTR=2.57 s conmutacion=2.57 s nodo_antes=172.30.0.52 | fondo hey: 6457 peticiones, 0 errores
+
+== falla db (stop del primario mysql-1), repetición 3/3 ==
+10:46:02.311 docker stop mysql-1 (inyección)
+10:46:04.697 primario nuevo: mysql-2 (+2387 ms)
+10:46:14.359 mysql-1 terminó de apagarse
+10:46:03.532 primario mysql-1 sin respuesta 3 veces seguidas: promuevo mysql-2
+10:46:03.946 mysql-2 aplicó todo lo recibido en 414 ms
+10:46:04.210 promovido mysql-2 en 577 ms; gtid_executed=8826f62e-eb3c-11f1-ad5a-76546b390262:1-196990,8866c2e6-eb3c-11f1-9c17-3a44fe16d9ee:1-7220
+10:46:17.863 mysql-1 reincorporado como réplica de mysql-2
+sondeo: 612 confirmados, 612 en mysql-2, 612 en mysql-1 (réplica) -> perdidos: 0
+filas nuevas en pedidos: 7222; confirmadas al cliente (sondeo + hey): 7222
+rep 3: peticiones=612 ok=612 errores=0 p99=86 ms max=1835 ms afectadas=1 MTTR=1.92 s conmutacion=1.92 s nodo_antes=172.30.0.51 | fondo hey: 6610 peticiones, 0 errores
+[ha-lab] 10:46:37
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+

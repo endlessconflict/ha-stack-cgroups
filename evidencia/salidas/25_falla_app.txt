@@ -1,0 +1,46 @@
+[ha-lab] 10:40:18
+ubuntu@so-lab:~/proyecto-ha$ ./stack_up.sh --replicas 2 2>&1 | grep -E "recargado|retirada"; ./falla.sh app -r 3
+LB recargado con 2 réplicas (nginx -s reload: workers nuevos, los viejos terminan lo que tienen)
+app-3 retirada
+
+== falla app (stop app-2), repetición 1/3 ==
+10:40:32.055 stop app-2 (inyección)
+10:40:44.365 app-2 de vuelta
+nginx registró 14 avisos de upstream (conexiones fallidas que reintentó en otra réplica)
+rep 1: peticiones=593 ok=593 errores=0 p99=9 ms max=1001 ms afectadas=2 MTTR=9.96 s conmutacion=- nodo_antes=- | fondo hey: 6752 peticiones, 0 errores
+
+== falla app (stop app-2), repetición 2/3 ==
+10:41:09.156 stop app-2 (inyección)
+10:41:21.476 app-2 de vuelta
+nginx registró 16 avisos de upstream (conexiones fallidas que reintentó en otra réplica)
+rep 2: peticiones=629 ok=629 errores=0 p99=6 ms max=12 ms afectadas=0 MTTR=0.00 s conmutacion=- nodo_antes=- | fondo hey: 6704 peticiones, 0 errores
+
+== falla app (stop app-2), repetición 3/3 ==
+10:41:46.281 stop app-2 (inyección)
+10:41:58.755 app-2 de vuelta
+nginx registró 12 avisos de upstream (conexiones fallidas que reintentó en otra réplica)
+rep 3: peticiones=628 ok=628 errores=0 p99=5 ms max=11 ms afectadas=0 MTTR=0.00 s conmutacion=- nodo_antes=- | fondo hey: 6704 peticiones, 0 errores
+[ha-lab] 10:42:15
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

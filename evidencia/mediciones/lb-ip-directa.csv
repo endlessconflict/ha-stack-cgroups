@@ -1,0 +1,4 @@
+fecha,escenario,rep,herramienta,ruta,metodo,c,dur_s,rps,lat_media_ms,p99_ms,peticiones,errores,disco_r_s,disco_w_s,disco_r_await_ms,disco_w_await_ms,disco_util_pct
+2026-11-28T10:09:10-05:00,lb-ip-directa,1,hey,/api/catalogo,GET,64,20,5393.9,11.90,34.60,107951,0,0.1,1.4,0.10,0.68,0.1
+2026-11-28T10:09:33-05:00,lb-ip-directa,2,hey,/api/catalogo,GET,64,20,5476.8,11.70,33.60,109666,0,0.0,28.8,0.00,1.64,0.2
+2026-11-28T10:09:56-05:00,lb-ip-directa,3,hey,/api/catalogo,GET,64,20,5342.1,12.00,36.20,106925,0,0.0,26.8,0.00,6.09,0.7

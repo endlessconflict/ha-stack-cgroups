@@ -1,0 +1,21 @@
+Atraso de la réplica MySQL después de las pruebas de escritura (28/11/2026, 10:39-10:41, so-lab)
+
+Durante escritura-r1..r3 (hey -c 32 POST /api/pedido, ~1100 tx/s confirmadas por el primario):
+
+mysql-1 ro=0
+mysql-2 ro=1
+        Seconds_Behind_Source: 223
+    Replica_SQL_Running_State: Waiting for replica workers to process their queues
+           Retrieved_Gtid_Set: 8826f62e-eb3c-11f1-ad5a-76546b390262:1-188167
+            Executed_Gtid_Set: 8826f62e-eb3c-11f1-ad5a-76546b390262:1-108872
+pedidos en mysql-1: 188138
+pedidos en mysql-2: 108886
+
+10:40:51  Seconds_Behind_Source: 238
+10:41     la réplica aplica 377 tx/s; faltan 56658 filas
+          replica_parallel_workers=4  sync_binlog=1  innodb_flush_log_at_trx_commit=1  replica_preserve_commit_order=1
+
+Lectura: semisync AFTER_SYNC garantiza que cada COMMIT confirmado está en el relay log de la réplica (recibido),
+no que esté aplicado. La réplica aplica con la misma durabilidad que el primario (dos fsync por transacción) y en
+el mismo disco virtual, con menos agrupamiento de commits que el primario (32 clientes concurrentes).
+Consecuencia: el vigía no puede promover hasta aplicar todo lo recibido (se corrigió para esperar sin plazo corto).

@@ -1,0 +1,45 @@
+[ha-lab] 10:35:09
+ubuntu@so-lab:~/proyecto-ha$ ./stack_up.sh --replicas 2 2>&1 | grep -E 'LB recargado|retirada'; sleep 5; ./load.sh escritura-r2 /api/pedido -m POST -c 32 -d 20 -r 3 2>&1 | grep -vE '^  (assets)'
+LB recargado con 2 réplicas (nginx -s reload: workers nuevos, los viejos terminan lo que tienen)
+
+== escritura-r2: hey POST http://172.30.0.10/api/pedido  c=32  20s x 3 ==
+rep 1/3  req/s=1069.5  media=29.80 ms  p99=97.90 ms  errores=0/21483  | sda: r/s=2.0 w/s=1710.0 r_await=0.74 w_await=5.82 %util=83.2
+  cgroup       cpu%   thr%  nr_thr  mem_max  pids psi_cpu%  psi_io% io_r_MB io_w_MB
+  app-1        20.4    0.0       0    114MB    28     13.5      0.0     0.0     0.0
+  app-2        31.1    0.0       0     68MB    22     14.8      0.0     0.0     0.0
+  lb            9.2    0.0       0      8MB     3      6.0      0.0     0.0     0.0
+  mysql-1      37.2    0.0       0    538MB    71     17.1     13.6     0.0    98.1
+  mysql-2     111.2    0.0       0    534MB    45      8.9     15.0     0.0    65.3
+  redis-1       5.7    0.0       0      9MB     6      5.2      0.2     0.1     0.8
+  redis-2       3.4    0.0       0     10MB    13      1.9      0.1     0.1     0.8
+rep 2/3  req/s=1185.8  media=26.90 ms  p99=88.10 ms  errores=0/23820  | sda: r/s=2.1 w/s=1974.4 r_await=0.78 w_await=1.30 %util=81.2
+  cgroup       cpu%   thr%  nr_thr  mem_max  pids psi_cpu%  psi_io% io_r_MB io_w_MB
+  app-1        21.9    0.0       0     95MB    22     12.8      0.0     0.0     0.0
+  app-2        22.0    0.0       0     80MB    29     13.3      0.0     0.0     0.0
+  lb           10.5    0.0       0      9MB     9      6.6      0.0     0.0     0.0
+  mysql-1      40.5    0.0       0    568MB    72     19.1     12.0     0.0   143.9
+  mysql-2     112.6    0.0       0    553MB    51     10.1     12.4     0.0    69.9
+  redis-1       6.3    0.0       0     11MB     6      5.5      0.2     0.1     0.8
+  redis-2       3.8    0.0       0     10MB     7      1.8      0.1     0.1     0.8
+rep 3/3  req/s=1087.2  media=29.40 ms  p99=93.00 ms  errores=0/21772  | sda: r/s=2.1 w/s=1796.6 r_await=0.68 w_await=1.58 %util=83.5
+  cgroup       cpu%   thr%  nr_thr  mem_max  pids psi_cpu%  psi_io% io_r_MB io_w_MB
+  app-1        19.7    0.0       0     97MB    27     11.8      0.0     0.0     0.0
+  app-2        19.6    0.0       0     81MB    22     11.5      0.0     0.0     0.0
+  lb            9.5    0.0       0      9MB     9      5.9      0.0     0.0     0.0
+  mysql-1      38.2    0.0       0    593MB    73     17.2     12.1     0.0   158.6
+  mysql-2     112.6    0.0       0    570MB    45      8.8     13.1     0.0    62.3
+  redis-1       5.7    0.0       0     11MB     6      4.7      0.2     0.1     0.8
+  redis-2       3.5    0.0       0     11MB     8      1.7      0.1     0.1     0.7
+promedio 3 rep: req/s=1114.2 ± 62.7  media=28.70 ms  p99=93.00 ± 4.90 ms  errores=0
+[ha-lab] 10:36:29
+ubuntu@so-lab:~/proyecto-ha$ 
+
+
+
+
+
+
+
+
+
+
