@@ -1,0 +1,11 @@
+{
+  "name": "ha-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API de ejemplo de ha-stack-cgroups",
+  "main": "app.js",
+  "dependencies": {
+    "ioredis": "5.4.1",
+    "mysql2": "3.11.0"
+  }
+}

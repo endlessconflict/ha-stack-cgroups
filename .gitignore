@@ -1,0 +1,7 @@
+# Los genera stack_up.sh
+stack/.secretos/
+stack/.gen/
+stack/assets/
+# Salida de load.sh y falla.sh; las mediciones publicadas están en evidencia/
+stack/mediciones/
+node_modules/

@@ -1,0 +1,4 @@
+external-sources=true
+source-path=SCRIPTDIR
+# comun.sh define variables que usan los scripts que lo cargan
+disable=SC2034

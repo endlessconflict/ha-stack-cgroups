@@ -1,0 +1,44 @@
+# ha-stack-cgroups: servicios en alta disponibilidad sobre una sola VM, limitados con cgroups v2
+# MySQL 8.4 para los dos nodos. server_id y report_host se pasan por línea de comandos.
+[mysqld]
+skip_name_resolve = ON
+
+# --- Replicación con GTID (binlog en formato ROW, el predeterminado), semisíncrona y sin pérdida (AFTER_SYNC) ---
+gtid_mode = ON
+enforce_gtid_consistency = ON
+log_bin = binlog
+log_replica_updates = ON
+relay_log_recovery = ON
+skip_replica_start = ON          # al arrancar nadie replica por su cuenta: decide el vigía
+plugin_load_add = semisync_source.so
+plugin_load_add = semisync_replica.so
+# loose_: mientras el entrypoint inicializa el datadir (--initialize) los plugins no se cargan
+# y estas variables no existen; con el prefijo MySQL las ignora en vez de abortar.
+loose_rpl_semi_sync_source_enabled = ON
+loose_rpl_semi_sync_replica_enabled = ON
+loose_rpl_semi_sync_source_wait_point = AFTER_SYNC
+loose_rpl_semi_sync_source_timeout = 1000
+
+# --- Durabilidad: cada COMMIT hace fsync del redo log y del binlog ---
+innodb_flush_log_at_trx_commit = 1
+sync_binlog = 1
+innodb_flush_method = O_DIRECT   # los datos de InnoDB no pasan por la page cache (ya están en el buffer pool)
+
+# --- Hilos y memoria ---
+# 1 hilo por conexión: 3 réplicas x 2 workers x 8 conexiones = 48, más replicación, vigía y margen.
+max_connections = 80
+thread_cache_size = 16
+innodb_redo_log_capacity = 256M
+# Trozos de 32M: el buffer pool se puede achicar o agrandar en caliente (SET GLOBAL) de 32M en 32M.
+innodb_buffer_pool_chunk_size = 32M
+mysqlx = OFF                     # protocolo X sin uso: menos hilos y un puerto menos
+innodb_log_buffer_size = 16M      # 64M por defecto en 8.4
+performance_schema = ON
+# performance_schema dimensionado para un presupuesto de 640 MiB: con los valores por defecto ocupaba 234 MiB.
+performance_schema_digests_size = 2000
+performance_schema_max_digest_length = 512
+performance_schema_max_sql_text_length = 512
+performance_schema_events_statements_history_long_size = 1000
+performance_schema_events_stages_history_long_size = 1000
+performance_schema_events_waits_history_long_size = 1000
+performance_schema_events_transactions_history_long_size = 1000
